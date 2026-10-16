@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云梦泽灵兽档案危机</title>
+<style>
+:root{
+  --paper:#f6efe0; --paper-2:#efe4c8; --paper-3:#fffdf6;
+  --ink:#2a2a2a; --ink-2:#4a4438;
+  --cinnabar:#b23a2e; --cinnabar-2:#8a1a10; --cinnabar-3:#d94438;
+  --bamboo:#4a6b4f; --bamboo-2:#2e4632;
+  --gold:#c9a227; --gold-2:#e0bf5c; --gold-3:#8a6f18;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:"KaiTi","楷体","STKaiti","Songti SC",serif;
+  font-size:19px;
+  background:var(--paper); color:var(--ink);
+  min-height:100vh; padding:14px;
+  background-image:
+    radial-gradient(ellipse at 15% 5%, rgba(201,162,39,.10), transparent 45%),
+    radial-gradient(ellipse at 85% 95%, rgba(74,107,79,.08), transparent 45%),
+    repeating-linear-gradient(0deg, transparent 0 40px, rgba(0,0,0,.012) 40px 41px),
+    repeating-linear-gradient(90deg, transparent 0 40px, rgba(0,0,0,.012) 40px 41px);
+}
+#app{max-width:900px;margin:0 auto;position:relative;z-index:2;}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:9999;}
+
+.screen{display:none;}
+.screen.active{display:block;animation:fadeIn .55s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+.scroll{
+  position:relative;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(201,162,39,.07), transparent 40%),
+    radial-gradient(circle at 80% 100%, rgba(178,58,46,.05), transparent 40%),
+    linear-gradient(180deg,#fffdf6,#f7efd9);
+  border:1px solid var(--gold);
+  border-radius:8px;
+  box-shadow:
+    0 8px 30px rgba(60,40,10,.14),
+    inset 0 0 0 5px #fffdf6,
+    inset 0 0 0 6px rgba(201,162,39,.55),
+    inset 0 0 60px rgba(201,162,39,.05);
+  padding:32px 28px;
+  margin:14px 0;
+  overflow:hidden;
+}
+.scroll::before,.scroll::after{
+  content:"";position:absolute;left:0;right:0;height:12px;
+  background:repeating-linear-gradient(90deg, var(--gold) 0 2px, transparent 2px 8px);
+  opacity:.6;
+}
+.scroll::before{top:-6px;} .scroll::after{bottom:-6px;}
+.scroll > .corner{
+  position:absolute;width:52px;height:52px;pointer-events:none;opacity:.55;
+}
+.corner.tl{top:8px;left:8px;}
+.corner.tr{top:8px;right:8px;transform:scaleX(-1);}
+.corner.bl{bottom:8px;left:8px;transform:scaleY(-1);}
+.corner.br{bottom:8px;right:8px;transform:scale(-1,-1);}
+
+h1.title{
+  font-size:38px;letter-spacing:8px;text-align:center;
+  color:var(--cinnabar);
+  text-shadow:
+    1px 1px 0 #fff,
+    2px 2px 0 rgba(178,58,46,.18),
+    0 0 22px rgba(201,162,39,.35);
+  margin-bottom:8px;
+  font-weight:700;
+}
+.subtitle{text-align:center;color:var(--bamboo);letter-spacing:3px;margin-bottom:6px;font-size:17px;}
+.divider{
+  width:60%;height:14px;margin:10px auto;
+  background:no-repeat center/contain
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14'><path d='M5 7 L90 7 M110 7 L195 7' stroke='%23c9a227' stroke-width='1.2'/><circle cx='100' cy='7' r='3.5' fill='%23b23a2e'/><circle cx='100' cy='7' r='6' fill='none' stroke='%23c9a227' stroke-width='.8'/></svg>");
+}
+
+.gu{color:var(--ink);font-size:19px;line-height:1.95;letter-spacing:.4px;}
+.pu{
+  display:block;color:#6b6250;font-size:15.5px;line-height:1.8;
+  background:linear-gradient(90deg, rgba(201,162,39,.12), rgba(201,162,39,.02));
+  border-left:3px solid var(--gold);
+  padding:8px 14px;border-radius:0 4px 4px 0;margin:8px 0 14px;
+  font-family:"Songti SC","宋体",serif;
+}
+h2{font-size:26px;color:var(--cinnabar);letter-spacing:3px;margin-bottom:4px;}
+h3{font-size:18px;color:var(--bamboo);letter-spacing:1px;margin:10px 0 4px;}
+.center{text-align:center;}
+.pill{
+  display:inline-block;background:linear-gradient(180deg,#5a7f5f,#3d5c42);
+  color:#fff;font-size:13px;padding:3px 12px;border-radius:12px;
+  letter-spacing:2px;margin-left:8px;box-shadow:0 2px 6px rgba(46,70,50,.35);
+}
+.pill.gold{background:linear-gradient(180deg,#d4b34a,#8a6f18);}
+
+.btn{
+  font-family:inherit;font-size:18px;letter-spacing:3px;
+  background:linear-gradient(180deg,#c0392b,#8a1a10);
+  color:#fff7e6;border:1px solid #6b1108;border-radius:5px;
+  padding:12px 28px;margin:8px 6px 0 0;cursor:pointer;
+  box-shadow:0 4px 0 #6b1108, 0 6px 16px rgba(0,0,0,.15), inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .12s, box-shadow .12s;
+}
+.btn:hover{transform:translateY(-1px);}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #6b1108;}
+.btn.ghost{
+  background:linear-gradient(180deg,#fffdf6,#f0e6cf);color:var(--ink);
+  border-color:var(--gold);
+  box-shadow:0 4px 0 var(--gold-3), 0 6px 16px rgba(0,0,0,.08);
+}
+.btn.ghost:active{box-shadow:0 1px 0 var(--gold-3);}
+.btn.green{
+  background:linear-gradient(180deg,#5a7f5f,#2e4632);
+  border-color:#22331f;
+  box-shadow:0 4px 0 #22331f, 0 6px 16px rgba(0,0,0,.15);
+}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 4px 0 #6b1108;}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:560px){.grid2{grid-template-columns:1fr;}h1.title{font-size:26px;letter-spacing:5px;}}
+
+.stamps{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0;justify-content:center;}
+.stamp{
+  width:72px;height:72px;border-radius:50%;
+  border:2px dashed #b9a06a;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;letter-spacing:2px;color:#b9a06a;
+  background:#fffdf6;transition:.35s ease;position:relative;
+  font-family:"KaiTi",serif;
+}
+.stamp.on{
+  border:2px solid var(--cinnabar);color:#fff;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255,255,255,.25), transparent 60%),
+    var(--cinnabar);
+  box-shadow:0 0 0 3px rgba(178,58,46,.15), 0 0 22px rgba(178,58,46,.45);
+  transform:scale(1.08) rotate(-4deg);
+}
+.stamp.on::after{
+  content:"";position:absolute;inset:-6px;border-radius:50%;
+  border:1px solid rgba(178,58,46,.35);
+  animation:ripple .8s ease-out;
+}
+@keyframes ripple{from{transform:scale(.8);opacity:1;}to{transform:scale(1.4);opacity:0;}}
+
+.card{
+  background:
+    radial-gradient(circle at 0% 0%, rgba(201,162,39,.10), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(178,58,46,.06), transparent 45%),
+    linear-gradient(135deg,#fffdf6,#faf3e0);
+  border:1px solid var(--gold);
+  border-radius:8px;
+  padding:20px;
+  position:relative;
+  box-shadow:0 4px 18px rgba(201,162,39,.15), inset 0 0 0 1px rgba(255,255,255,.6);
+}
+.card::before{
+  content:"";position:absolute;inset:5px;border-radius:6px;
+  border:1px dashed rgba(201,162,39,.42);pointer-events:none;
+}
+.card .seal-corner{
+  position:absolute;top:10px;right:12px;
+  width:36px;height:36px;border-radius:50%;
+  background:radial-gradient(circle, rgba(178,58,46,.18), rgba(178,58,46,.05));
+  color:var(--cinnabar);font-size:12px;
+  display:flex;align-items:center;justify-content:center;
+  letter-spacing:1px;border:1px solid rgba(178,58,46,.35);
+  font-family:"KaiTi",serif;
+}
+
+.case-num{
+  font-size:18px;color:var(--bamboo);letter-spacing:2px;
+  display:flex;justify-content:center;gap:28px;margin:12px 0;
+}
+.case-num b{color:var(--cinnabar);font-size:24px;}
+
+.feetbar{
+  height:32px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,#eee3c8,#e0d3b0);
+  border:1px solid var(--gold);margin:12px 0;position:relative;
+}
+.feetbar>i{
+  display:block;height:100%;width:0;
+  background:linear-gradient(90deg,#e0bf5c,#c9a227 40%,#b23a2e);
+  transition:width .45s cubic-bezier(.3,1.2,.5,1);
+  box-shadow:inset 0 -3px 6px rgba(0,0,0,.08);
+}
+
+.herd{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0;}
+.herd .animal{
+  width:48px;height:48px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;background:#fffdf6;
+  border:1.5px solid var(--gold);cursor:default;
+  transition:.4s cubic-bezier(.3,1.4,.5,1);
+}
+.herd .animal.chick{background:linear-gradient(180deg,#fff7d6,#f8eeb2);}
+.herd .animal.rab{background:linear-gradient(180deg,#ffe7dd,#f5cbbf);}
+.herd .animal.flip{transform:rotate(360deg) scale(1.15);}
+
+.msg{margin:12px 0;padding:14px 16px;border-radius:6px;font-size:16px;line-height:1.75;display:none;}
+.msg.show{display:block;animation:slideIn .35s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+.msg.bad{background:#fdeeea;border-left:4px solid var(--cinnabar);}
+.msg.good{background:#eef7ee;border-left:4px solid var(--bamboo);}
+.msg .m-gu{font-size:18px;color:var(--cinnabar);letter-spacing:1px;}
+.msg.good .m-gu{color:var(--bamboo-2);}
+.msg .m-pu{font-size:15px;color:#555;font-family:"Songti SC",serif;margin-top:5px;}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0;}
+.tab{
+  font-family:inherit;font-size:17px;padding:10px 22px;cursor:pointer;
+  background:linear-gradient(180deg,#f0e6cf,#e3d5ad);
+  border:1px solid var(--gold);border-bottom:none;
+  border-radius:8px 8px 0 0;color:#7a6a45;letter-spacing:2px;
+  transition:.15s;
+}
+.tab:hover{color:var(--cinnabar);}
+.tab.active{
+  background:linear-gradient(180deg,#fffdf6,#faf3e0);
+  color:var(--cinnabar);font-weight:bold;
+  box-shadow:0 -2px 0 var(--cinnabar) inset;
+  transform:translateY(1px);
+}
+.panel{
+  display:none;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(178,58,46,.05), transparent 40%),
+    linear-gradient(180deg,#fffdf6,#faf3e0);
+  border:1px solid var(--gold);border-radius:0 8px 8px 8px;
+  padding:18px;
+}
+.panel.active{display:block;animation:fadeIn .3s ease;}
+
+.step{
+  margin:12px 0;padding:14px 16px;
+  background:linear-gradient(90deg, rgba(201,162,39,.09), rgba(201,162,39,.02));
+  border-left:3px solid var(--gold);
+  border-radius:0 6px 6px 0;
+}
+.step label{display:block;font-size:17.5px;line-height:1.95;}
+.step input{
+  font-family:inherit;font-size:17px;width:100px;padding:7px 10px;
+  margin:4px 6px;border:1px solid #c9b98a;border-radius:4px;
+  background:#fffdf6;text-align:center;color:var(--ink);
+  transition:.2s;
+}
+.step input:focus{outline:none;border-color:var(--cinnabar);box-shadow:0 0 0 3px rgba(178,58,46,.15);}
+.step input.ok{border-color:var(--bamboo);background:#eef7ee;color:var(--bamboo-2);}
+.step input.bad{border-color:var(--cinnabar);background:#fdeeea;color:var(--cinnabar);}
+.mini{font-size:14.5px;color:#8a7c5c;font-family:"Songti SC",serif;margin-top:5px;line-height:1.75;}
+
+.qcard{
+  position:relative;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(201,162,39,.10), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(178,58,46,.06), transparent 45%),
+    linear-gradient(135deg,#fffdf6,#faf3e0);
+  border:1px solid var(--gold);border-radius:8px;
+  padding:22px 24px;margin:16px 0;
+  box-shadow:0 6px 22px rgba(201,162,39,.16), inset 0 0 0 1px rgba(255,255,255,.6);
+}
+.qcard::before{
+  content:"";position:absolute;inset:6px;border-radius:6px;
+  border:1px dashed rgba(201,162,39,.42);pointer-events:none;
+}
+.qcard::after{
+  content:"案";position:absolute;top:10px;right:14px;
+  width:42px;height:42px;border-radius:50%;
+  background:radial-gradient(circle, rgba(178,58,46,.85), rgba(138,26,16,.9));
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:19px;letter-spacing:1px;
+  box-shadow:0 3px 10px rgba(138,26,16,.35);
+  font-family:"KaiTi",serif;
+}
+.q-gu{font-size:18.5px;line-height:1.95;padding-right:60px;}
+.q-pu{
+  font-size:15px;color:#6b6250;font-family:"Songti SC",serif;
+  margin:8px 0 12px;padding:7px 12px;
+  background:rgba(201,162,39,.08);border-left:3px solid var(--gold);border-radius:0 4px 4px 0;
+}
+
+.skilltree{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0;}
+.skill{
+  padding:12px 22px;border-radius:22px;
+  border:1px solid #c9b98a;
+  background:linear-gradient(180deg,#f0e6cf,#e3d5ad);
+  color:#9a8a5f;font-size:16px;letter-spacing:2px;
+  transition:.4s;
+}
+.skill.on{
+  background:linear-gradient(180deg,#c0392b,#8a1a10);
+  color:#fff7e6;border-color:#6b1108;
+  box-shadow:0 4px 14px rgba(178,58,46,.35), inset 0 1px 0 rgba(255,255,255,.2);
+}
+
+.mig-card{
+  position:relative;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(201,162,39,.10), transparent 45%),
+    linear-gradient(135deg,#fffdf6,#faf3e0);
+  border:1px solid var(--gold);border-radius:8px;
+  padding:22px;margin:18px 0;
+  box-shadow:0 5px 20px rgba(201,162,39,.15), inset 0 0 0 1px rgba(255,255,255,.6);
+}
+.mig-card::before{
+  content:"";position:absolute;inset:6px;border-radius:6px;
+  border:1px dashed rgba(201,162,39,.4);pointer-events:none;
+}
+.mig-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.mig-num{
+  width:40px;height:40px;border-radius:50%;
+  background:radial-gradient(circle, #c9a227, #8a6f18);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:20px;box-shadow:0 3px 8px rgba(138,111,24,.4);
+}
+.mig-title{font-size:19px;color:var(--cinnabar);letter-spacing:2px;}
+.mig-visual{
+  display:flex;justify-content:space-around;gap:10px;
+  margin:14px 0;padding:14px;border-radius:8px;
+  background:linear-gradient(180deg, rgba(201,162,39,.08), rgba(201,162,39,.02));
+  border:1px dashed rgba(201,162,39,.5);
+}
+.mig-visual .side{flex:1;text-align:center;}
+.mig-visual .side .icon{font-size:36px;line-height:1.2;}
+.mig-visual .side .label{
+  font-size:15px;color:var(--ink-2);margin-top:4px;
+  font-family:"Songti SC",serif;
+}
+.mig-visual .side .chip{
+  display:inline-block;margin-top:6px;font-size:13px;
+  padding:3px 12px;border-radius:10px;letter-spacing:1px;
+}
+.mig-visual .side.chicken .chip{background:#f6e7b7;color:#8a6f18;border:1px solid #c9a227;}
+.mig-visual .side.rabbit .chip{background:#f5cbbf;color:#8a1a10;border:1px solid #b23a2e;}
+
+.mig-cta{display:flex;justify-content:center;margin:8px 0 10px;}
+.btn-hint{
+  font-family:inherit;font-size:16px;letter-spacing:2px;
+  background:linear-gradient(180deg,#fffdf6,#f0e6cf);
+  color:var(--cinnabar);border:1px solid var(--gold);
+  padding:9px 22px;border-radius:20px;cursor:pointer;
+  transition:.15s;
+  box-shadow:0 2px 0 var(--gold-3);
+}
+.btn-hint:hover{transform:translateY(-1px);}
+.btn-hint.open{background:linear-gradient(180deg,#c0392b,#8a1a10);color:#fff;border-color:#6b1108;}
+
+.mig-scaffold{
+  display:none;
+  margin-top:10px;
+  padding:16px;
+  border-radius:8px;
+  background:linear-gradient(180deg, rgba(74,107,79,.06), rgba(74,107,79,.02));
+  border:1px solid rgba(74,107,79,.3);
+}
+.mig-scaffold.open{display:block;animation:slideIn .35s ease;}
+.mig-scaffold .step{
+  background:linear-gradient(90deg, rgba(74,107,79,.08), rgba(74,107,79,.01));
+  border-left-color:var(--bamboo);
+}
+
+.seal-overlay{
+  position:fixed;inset:0;display:none;
+  align-items:center;justify-content:center;
+  pointer-events:none;z-index:9998;
+}
+.seal-overlay.show{display:flex;}
+.seal-big{
+  width:240px;height:240px;border-radius:50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255,255,255,.3), transparent 55%),
+    radial-gradient(circle, #d94438, #8a1a10 75%);
+  color:#fff7e6;
+  font-size:88px;letter-spacing:6px;
+  font-family:"KaiTi",serif;
+  display:flex;align-items:center;justify-content:center;
+  border:6px double #ffd76e;
+  box-shadow:
+    0 0 0 5px #8a1a10,
+    0 0 0 8px rgba(255,215,110,.5),
+    0 0 70px rgba(178,58,46,.6);
+  transform:rotate(-15deg) scale(0);
+  text-shadow:0 2px 8px rgba(0,0,0,.3);
+}
+.seal-overlay.show .seal-big{animation:sealDrop 1.6s cubic-bezier(.2,1.6,.4,1) forwards;}
+@keyframes sealDrop{
+  0%{transform:rotate(-15deg) scale(0);opacity:0;}
+  40%{transform:rotate(-15deg) scale(1.25);opacity:1;}
+  60%{transform:rotate(-15deg) scale(.95);}
+  75%{transform:rotate(-15deg) scale(1.05);}
+  100%{transform:rotate(-15deg) scale(1);opacity:0;}
+}
+
+.card-success{animation:cardGlow 1.4s ease;}
+@keyframes cardGlow{
+  0%{box-shadow:0 5px 20px rgba(201,162,39,.15);}
+  40%{box-shadow:0 0 0 6px rgba(201,162,39,.35), 0 0 40px rgba(178,58,46,.4);}
+  100%{box-shadow:0 5px 20px rgba(201,162,39,.15);}
+}
+
+.footer{text-align:center;font-size:14px;color:#a89a78;margin:18px 0 8px;letter-spacing:2px;}
+
+textarea{
+  width:100%;min-height:110px;font-family:inherit;font-size:16px;
+  padding:14px;border:1px solid #c9b98a;border-radius:6px;
+  background:#fffdf6;resize:vertical;line-height:1.8;color:var(--ink);
+}
+textarea:focus{outline:none;border-color:var(--cinnabar);box-shadow:0 0 0 3px rgba(178,58,46,.15);}
+
+.summary-table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.85;}
+.summary-table th,.summary-table td{padding:10px 12px;border:1px solid rgba(201,162,39,.45);}
+.summary-table thead tr{background:rgba(201,162,39,.15);}
+.summary-table tbody tr:nth-child(even){background:rgba(201,162,39,.05);}
+.summary-list{font-size:17px;line-height:2.2;}
+.summary-list b{color:var(--cinnabar);}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="seal-overlay" id="sealOverlay"><div class="seal-big">正解</div></div>
+
+<div id="app">
+
+<!-- 1 封面 -->
+<div class="screen active" id="s-cover">
+  <div class="scroll">
+    <svg class="corner tl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner tr" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner bl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner br" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <div class="center">
+      <h1 class="title">云梦泽灵兽档案危机</h1>
+      <div class="divider"></div>
+      <p class="subtitle">混沌风暴毁名册 · 唯余首足待君解</p>
+      <p class="pu">混沌风暴毁坏了灵兽名册，只剩下头数和脚数，请你来解开谜题。</p>
+      <div style="font-size:56px;margin:22px 0;letter-spacing:14px;">🐔 🐰</div>
+      <p class="gu" style="color:var(--bamboo);letter-spacing:2px;">阁主在上，请入云梦泽。</p>
+      <button class="btn" onclick="go('s-prologue')">入 局</button>
+      <button class="btn ghost" onclick="resetGame()">重置进度</button>
+    </div>
+  </div>
+  <div class="footer">云梦泽灵兽司 · 阁主试炼</div>
+</div>
+
+<!-- 2 序章 -->
+<div class="screen" id="s-prologue">
+  <div class="scroll">
+    <svg class="corner tl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner tr" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner bl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner br" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <h2>序章 · 混沌风暴</h2>
+    <div class="divider"></div>
+    <p class="gu">灵兽司急令：凡掌阁者，须以「首数、足数」为凭，复原羽灵与蹄灵之数。</p>
+    <p class="pu">灵兽司发出紧急命令：掌管楼阁的人，都要根据头数和脚数，算出鸡和兔各有多少只。</p>
+    <p class="gu">羽灵者，二足；蹄灵者，四足。名录残缺，唯赖推理。</p>
+    <p class="pu">鸡有 2 只脚，兔有 4 只脚。档案残缺，只能靠推理恢复。</p>
+    <div class="center" style="margin-top:14px;">
+      <button class="btn" onclick="go('s-L1')">领 命 · 入 初 案</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3 L1 -->
+<div class="screen" id="s-L1">
+  <div class="scroll">
+    <svg class="corner tl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner tr" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner bl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner br" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <h2>初案 · 名录校准 <span class="pill">理解</span></h2>
+    <div class="divider"></div>
+    <div class="card" id="l1Card" style="margin-top:8px;">
+      <div class="seal-corner">初</div>
+      <p class="gu">残档载：首八，足二十六。羽灵蹄灵各几何？</p>
+      <p class="pu">档案上写着：头共 8 个，脚共 26 只。鸡和兔各有多少只？</p>
+      <div class="case-num"><span>首：<b>8</b></span><span>足：<b id="l1Feet">0</b></span></div>
+      <div class="herd" id="l1Herd"></div>
+      <div class="feetbar"><i id="l1Bar"></i></div>
+      <div class="msg" id="l1Msg"></div>
+      <div class="stamps">
+        <div class="stamp" id="st-hypothesis">假设</div>
+        <div class="stamp" id="st-difference">差额</div>
+        <div class="stamp" id="st-replacement">替换</div>
+        <div class="stamp" id="st-verification">验证</div>
+      </div>
+      <div class="center">
+        <button class="btn" id="l1Btn1" onclick="l1Assume()">假设全是羽灵</button>
+        <button class="btn green" id="l1Btn2" onclick="l1Replace()" disabled>换一只蹄灵</button>
+        <button class="btn ghost" id="l1Btn3" onclick="l1Verify()" disabled>验 证</button>
+      </div>
+      <div id="l1Answer" style="display:none;margin-top:14px;text-align:center;">
+        <p class="gu">羽灵 <b style="color:var(--cinnabar);font-size:24px;">3</b> 只，蹄灵 <b style="color:var(--cinnabar);font-size:24px;">5</b> 只。</p>
+        <p class="pu" style="text-align:left;">鸡 3 只，兔 5 只。</p>
+        <button class="btn" onclick="go('s-L2')">进入中案 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4 L2 -->
+<div class="screen" id="s-L2">
+  <div class="scroll">
+    <svg class="corner tl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner tr" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner bl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner br" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <h2>中案 · 足数追缉 <span class="pill">应用</span></h2>
+    <div class="divider"></div>
+    <div class="card" style="margin-top:8px;">
+      <div class="seal-corner">中</div>
+      <p class="gu">新案：首三十五，足九十四。三法任选其一，结案即可。</p>
+      <p class="pu">新案件：头共 35 个，脚共 94 只。三种方法任选一种完成即可。</p>
+    </div>
+    <div class="stamps">
+      <div class="stamp" id="st2-hypothesis">假设</div>
+      <div class="stamp" id="st2-difference">差额</div>
+      <div class="stamp" id="st2-replacement">替换</div>
+      <div class="stamp" id="st2-verification">验证</div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-m="hyp">假设法</button>
+      <button class="tab" data-m="lin">一元一次方程</button>
+      <button class="tab" data-m="sys">二元一次方程组</button>
+    </div>
+
+    <div class="panel active" id="p-hyp">
+      <div class="step">
+        <label>① 假设全是羽灵，基准足数 = 2 × 35 = <input id="h1" type="number"> 足</label>
+        <div class="mini">先假设全是鸡，算出脚数。</div>
+      </div>
+      <div class="step">
+        <label>② 实际比基准多 = 94 − 70 = <input id="h2" type="number"> 足</label>
+        <div class="mini">实际脚数减去基准脚数，得到差额。</div>
+      </div>
+      <div class="step">
+        <label>③ 每换一只蹄灵，足数增加 <input id="h3" type="number"> 足</label>
+        <div class="mini">兔比鸡多 2 只脚，所以每换一只兔，脚数加 2。</div>
+      </div>
+      <div class="step">
+        <label>④ 蹄灵 = 24 ÷ 2 = <input id="h4" type="number"> 只，羽灵 = 35 − 12 = <input id="h5" type="number"> 只</label>
+        <div class="mini">差额除以 2 得到兔数，总头数减兔数得到鸡数。</div>
+      </div>
+      <div class="center" style="margin-top:8px;">
+        <button class="btn" onclick="checkHyp()">提交证据链</button>
+      </div>
+    </div>
+
+    <div class="panel" id="p-lin">
+      <div class="step">
+        <label>① 设羽灵为 x 只，则蹄灵为 <input id="l1" type="text" style="width:130px" placeholder="含 x 的式子"> 只</label>
+        <div class="mini">兔的数量 = 总头数 − 鸡的数量。</div>
+      </div>
+      <div class="step">
+        <label>② 列方程：2x + 4(35 − x) = <input id="l2" type="number"> </label>
+        <div class="mini">鸡脚数 + 兔脚数 = 总脚数。</div>
+      </div>
+      <div class="step">
+        <label>③ 解方程得 x = <input id="l3" type="number"> </label>
+        <div class="mini">2x + 140 − 4x = 94 → −2x = −46 → x = 23。</div>
+      </div>
+      <div class="step">
+        <label>④ 蹄灵 = 35 − 23 = <input id="l4" type="number"> 只</label>
+        <div class="mini">兔 = 总头数 − 鸡数。</div>
+      </div>
+      <div class="center" style="margin-top:8px;">
+        <button class="btn" onclick="checkLin()">提交证据链</button>
+      </div>
+    </div>
+
+    <div class="panel" id="p-sys">
+      <div class="step">
+        <label>① 设羽灵 x 只，蹄灵 y 只：x + y = <input id="s1" type="number"> ，2x + 4y = <input id="s2" type="number"> </label>
+        <div class="mini">头数方程和脚数方程。</div>
+      </div>
+      <div class="step">
+        <label>② 两式相减消 x：2y = <input id="s3" type="number"> </label>
+        <div class="mini">用脚数方程减去 2 倍头数方程。</div>
+      </div>
+      <div class="step">
+        <label>③ y = <input id="s4" type="number"> ，x = <input id="s5" type="number"> </label>
+        <div class="mini">先求兔，再求鸡。</div>
+      </div>
+      <div class="center" style="margin-top:8px;">
+        <button class="btn" onclick="checkSys()">提交证据链</button>
+      </div>
+    </div>
+
+    <div class="msg" id="l2Msg"></div>
+    <div class="center"><button class="btn" id="l2Next" style="display:none" onclick="go('s-L3')">进入终案 →</button></div>
+  </div>
+</div>
+
+<!-- 5 L3 -->
+<div class="screen" id="s-L3">
+  <div class="scroll">
+    <svg class="corner tl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner tr" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner bl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner br" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <h2>终案 · 灵兽司审 <span class="pill">分析 · 评价</span></h2>
+    <div class="divider"></div>
+    <p class="gu">三卷宗待审，请判「可解」或「无解」。</p>
+    <p class="pu">三份案件报告需要你判断：能算出整数答案的选“可解”，数据矛盾的选“无解”。</p>
+
+    <div class="qcard">
+      <div class="q-gu">卷宗一：首十，足三十一。</div>
+      <div class="q-pu">头 10 个，脚 31 只。可能吗？</div>
+      <button class="btn ghost" onclick="judge(1,'ok')">可 解</button>
+      <button class="btn ghost" onclick="judge(1,'no')">无 解</button>
+      <div class="msg" id="m1"></div>
+    </div>
+
+    <div class="qcard">
+      <div class="q-gu">卷宗二：龟鹤共二十首，五十六足。</div>
+      <div class="q-pu">龟（4 脚）和鹤（2 脚）共 20 只，脚共 56 只。各几只？</div>
+      <button class="btn ghost" onclick="judge(2,'ok')">可 解</button>
+      <button class="btn ghost" onclick="judge(2,'no')">无 解</button>
+      <div class="msg" id="m2"></div>
+    </div>
+
+    <div class="qcard">
+      <div class="q-gu">卷宗三：自行车三轮车共十二辆，轮子三十二。</div>
+      <div class="q-pu">自行车（2 轮）和三轮车（3 轮）共 12 辆，轮子 32 个。各几辆？</div>
+      <button class="btn ghost" onclick="judge(3,'ok')">可 解</button>
+      <button class="btn ghost" onclick="judge(3,'no')">无 解</button>
+      <div class="msg" id="m3"></div>
+    </div>
+
+    <div class="center"><button class="btn" id="l3Next" style="display:none" onclick="go('s-hidden')">开启隐藏关 →</button></div>
+  </div>
+</div>
+
+<!-- 6 隐藏关 -->
+<div class="screen" id="s-hidden">
+  <div class="scroll">
+    <svg class="corner tl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner tr" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner bl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner br" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <h2>隐藏关 · 自撰谜案 <span class="pill gold">创造</span></h2>
+    <div class="divider"></div>
+    <p class="gu">请自拟一案：输入首数与足数，灵兽司将判其可解与否。</p>
+    <p class="pu">自己编一道鸡兔同笼题：输入头数和脚数，系统会判断能不能算出整数答案。</p>
+    <div class="card" style="margin-top:12px;">
+      <div class="seal-corner">撰</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;padding:8px 0;">
+        <label style="font-size:18px;">首数：<input id="mkH" type="number" value="12" style="width:90px;padding:7px;border:1px solid #c9b98a;border-radius:4px;text-align:center;font-family:inherit;font-size:17px;"></label>
+        <label style="font-size:18px;">足数：<input id="mkF" type="number" value="32" style="width:90px;padding:7px;border:1px solid #c9b98a;border-radius:4px;text-align:center;font-family:inherit;font-size:17px;"></label>
+        <button class="btn green" onclick="makeCase()">生成判词</button>
+      </div>
+    </div>
+    <div class="msg" id="mkMsg"></div>
+    <div class="center"><button class="btn" id="mkNext" style="display:none" onclick="go('s-transfer')">前往万题阁 →</button></div>
+  </div>
+</div>
+
+<!-- 7 万题阁 -->
+<div class="screen" id="s-transfer">
+  <div class="scroll">
+    <svg class="corner tl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner tr" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner bl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner br" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <h2>万题阁 · 举一反三 <span class="pill gold">迁移</span></h2>
+    <div class="divider"></div>
+    <p class="gu">同类之题，结构相通。先观其形，再循支架。</p>
+    <p class="pu">下面四道题和鸡兔同笼的数学结构一样。看不懂就点“展开支架”，一步一步来。</p>
+
+    <!-- 迁移 1 -->
+    <div class="mig-card">
+      <div class="mig-head"><div class="mig-num">一</div><div class="mig-title">渡口舟数</div></div>
+      <div class="q-gu">大舟载六人，小舟载四人。今有舟十艘，载人四十六，问大小舟各几？</div>
+      <div class="q-pu">大船坐 6 人，小船坐 4 人，共 10 条船，载 46 人。大小船各几条？</div>
+      <div class="mig-visual">
+        <div class="side chicken"><div class="icon">🛶</div><div class="label">小舟 载 4 人</div><div class="chip">≈ 鸡（脚少）</div></div>
+        <div class="side rabbit"><div class="icon">⛵</div><div class="label">大舟 载 6 人</div><div class="chip">≈ 兔（脚多）</div></div>
+      </div>
+      <div class="mig-cta"><button class="btn-hint" onclick="toggleScaffold(1,this)">展开支架 ▾</button></div>
+      <div class="mig-scaffold" id="sc1">
+        <div class="step"><label>① 假设全为小舟，基准载人 = 4 × 10 = <input id="sc1a" type="number"> 人</label><div class="mini">先假设全是小舟。</div></div>
+        <div class="step"><label>② 实际比基准多 = 46 − 40 = <input id="sc1b" type="number"> 人</label><div class="mini">实际人数 − 基准人数 = 差额。</div></div>
+        <div class="step"><label>③ 每换一大舟，多载 = 6 − 4 = <input id="sc1c" type="number"> 人</label><div class="mini">大舟比小舟多 2 人。</div></div>
+        <div class="step"><label>④ 大舟 = 6 ÷ 2 = <input id="sc1d" type="number"> 艘，小舟 = 10 − 3 = <input id="sc1e" type="number"> 艘</label><div class="mini">差额 ÷ 单位差 = 大舟数。</div></div>
+        <div class="center"><button class="btn green" onclick="submitMig(1)">提交本题</button></div>
+      </div>
+      <div class="msg" id="tm1"></div>
+    </div>
+
+    <!-- 迁移 2 -->
+    <div class="mig-card">
+      <div class="mig-head"><div class="mig-num">二</div><div class="mig-title">钱匣硬币</div></div>
+      <div class="q-gu">二角钱与五角钱共十二枚，合计四元五角，问各几枚？</div>
+      <div class="q-pu">2 角和 5 角硬币共 12 枚，总金额 4 元 5 角（即 45 角）。各几枚？</div>
+      <div class="mig-visual">
+        <div class="side chicken"><div class="icon">🪙</div><div class="label">二角钱 值 2 角</div><div class="chip">≈ 鸡（脚少）</div></div>
+        <div class="side rabbit"><div class="icon">💰</div><div class="label">五角钱 值 5 角</div><div class="chip">≈ 兔（脚多）</div></div>
+      </div>
+      <div class="mig-cta"><button class="btn-hint" onclick="toggleScaffold(2,this)">展开支架 ▾</button></div>
+      <div class="mig-scaffold" id="sc2">
+        <div class="step"><label>① 统一单位：4 元 5 角 = <input id="sc2a" type="number"> 角</label><div class="mini">先把金额都化成“角”。</div></div>
+        <div class="step"><label>② 假设全为二角钱，基准 = 2 × 12 = <input id="sc2b" type="number"> 角</label><div class="mini">假设全是 2 角硬币。</div></div>
+        <div class="step"><label>③ 实际比基准多 = 45 − 24 = <input id="sc2c" type="number"> 角</label><div class="mini">差额。</div></div>
+        <div class="step"><label>④ 每换一枚五角，多 = 5 − 2 = <input id="sc2d" type="number"> 角</label><div class="mini">5 角比 2 角多 3 角。</div></div>
+        <div class="step"><label>⑤ 五角 = 21 ÷ 3 = <input id="sc2e" type="number"> 枚，二角 = 12 − 7 = <input id="sc2f" type="number"> 枚</label><div class="mini">差额 ÷ 单位差 = 五角数。</div></div>
+        <div class="center"><button class="btn green" onclick="submitMig(2)">提交本题</button></div>
+      </div>
+      <div class="msg" id="tm2"></div>
+    </div>
+
+    <!-- 迁移 3 -->
+    <div class="mig-card">
+      <div class="mig-head"><div class="mig-num">三</div><div class="mig-title">射箭得分</div></div>
+      <div class="q-gu">中靶得五分，脱靶扣二分。共射二十箭，得七十九分，问中几箭？</div>
+      <div class="q-pu">答对得 5 分，答错扣 2 分，共 20 题，得 79 分。答对几题？</div>
+      <div class="mig-visual">
+        <div class="side chicken"><div class="icon">❌</div><div class="label">脱靶 扣 2 分</div><div class="chip">≈ 鸡（分值低）</div></div>
+        <div class="side rabbit"><div class="icon">🎯</div><div class="label">中靶 得 5 分</div><div class="chip">≈ 兔（分值高）</div></div>
+      </div>
+      <div class="mig-cta"><button class="btn-hint" onclick="toggleScaffold(3,this)">展开支架 ▾</button></div>
+      <div class="mig-scaffold" id="sc3">
+        <div class="step"><label>① 假设全脱靶，得分 = −2 × 20 = <input id="sc3a" type="number"> 分</label><div class="mini">脱靶要扣分，所以是 −2 分。</div></div>
+        <div class="step"><label>② 与实际相差 = 79 − (−40) = <input id="sc3b" type="number"> 分</label><div class="mini">实际 79 分，和 −40 分差多少？</div></div>
+        <div class="step"><label>③ 每换一箭中靶，分数变化 = 5 − (−2) = <input id="sc3c" type="number"> 分</label><div class="mini">从中靶换到脱靶，分数变化是 5+2=7 分。</div></div>
+        <div class="step"><label>④ 中靶 = 119 ÷ 7 = <input id="sc3d" type="number"> 箭，脱靶 = 20 − 17 = <input id="sc3e" type="number"> 箭</label><div class="mini">差额 ÷ 单位差 = 中靶数。</div></div>
+        <div class="center"><button class="btn green" onclick="submitMig(3)">提交本题</button></div>
+      </div>
+      <div class="msg" id="tm3"></div>
+    </div>
+
+    <!-- 迁移 4 -->
+    <div class="mig-card">
+      <div class="mig-head"><div class="mig-num">四</div><div class="mig-title">车棚轮数</div></div>
+      <div class="q-gu">三轮车与自行车共十五辆，轮子三十八个，问各几辆？</div>
+      <div class="q-pu">三轮车 3 个轮，自行车 2 个轮，共 15 辆，38 个轮。各几辆？</div>
+      <div class="mig-visual">
+        <div class="side chicken"><div class="icon">🚲</div><div class="label">自行车 2 个轮</div><div class="chip">≈ 鸡（轮少）</div></div>
+        <div class="side rabbit"><div class="icon">🛺</div><div class="label">三轮车 3 个轮</div><div class="chip">≈ 兔（轮多）</div></div>
+      </div>
+      <div class="mig-cta"><button class="btn-hint" onclick="toggleScaffold(4,this)">展开支架 ▾</button></div>
+      <div class="mig-scaffold" id="sc4">
+        <div class="step"><label>① 假设全为自行车，基准轮数 = 2 × 15 = <input id="sc4a" type="number"> 轮</label><div class="mini">先假设全是自行车。</div></div>
+        <div class="step"><label>② 实际比基准多 = 38 − 30 = <input id="sc4b" type="number"> 轮</label><div class="mini">差额。</div></div>
+        <div class="step"><label>③ 每换一辆三轮车，多 = 3 − 2 = <input id="sc4c" type="number"> 轮</label><div class="mini">三轮车比自行车多 1 个轮。</div></div>
+        <div class="step"><label>④ 三轮车 = 8 ÷ 1 = <input id="sc4d" type="number"> 辆，自行车 = 15 − 8 = <input id="sc4e" type="number"> 辆</label><div class="mini">差额 ÷ 单位差 = 三轮车数。</div></div>
+        <div class="center"><button class="btn green" onclick="submitMig(4)">提交本题</button></div>
+      </div>
+      <div class="msg" id="tm4"></div>
+    </div>
+
+    <div class="center"><button class="btn" id="trNext" style="display:none" onclick="go('s-end')">结案 · 查看技能树 →</button></div>
+  </div>
+</div>
+
+<!-- 8 结案 -->
+<div class="screen" id="s-end">
+  <div class="scroll center">
+    <svg class="corner tl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner tr" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner bl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner br" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <h2>结案 · 技能树</h2>
+    <div class="divider"></div>
+    <p class="gu">档案已复，灵兽司赐你四术。</p>
+    <p class="pu">你已经完成了全部关卡，获得了四项能力。</p>
+    <div class="skilltree">
+      <div class="skill on">基准术</div>
+      <div class="skill on">替换术</div>
+      <div class="skill on">验证术</div>
+      <div class="skill on">迁移术</div>
+    </div>
+    <p class="gu" style="margin-top:14px;font-size:20px;">核心规律：足数 = 2 × 首数 + 2 × 蹄灵数。</p>
+    <p class="pu" style="text-align:left;">记住这个关系：总脚数 = 2 × 总头数 + 2 × 兔数。这就是鸡兔同笼的本质。</p>
+    <div style="margin-top:14px;">
+      <button class="btn" onclick="go('s-summary')">查看知识总结 →</button>
+      <button class="btn ghost" onclick="resetGame()">重新开始</button>
+    </div>
+  </div>
+</div>
+
+<!-- 9 知识总结 -->
+<div class="screen" id="s-summary">
+  <div class="scroll">
+    <svg class="corner tl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner tr" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner bl" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+    <svg class="corner br" viewBox="0 0 60 60"><path d="M2 2 Q2 30 30 30 Q2 30 2 58 M2 2 Q30 2 30 30 Q30 2 58 2" fill="none" stroke="#c9a227" stroke-width="1.4"/><circle cx="6" cy="6" r="2.5" fill="#b23a2e"/></svg>
+
+    <h2>结案 · 知识总结</h2>
+    <div class="divider"></div>
+    <p class="gu">档案已复，谨录所学于下，以备考阅。</p>
+    <p class="pu">你已经完成了全部关卡。下面是本次学习的知识总结，封存后会保存在你的浏览器里，可截图或转交老师。</p>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="seal-corner">路</div>
+      <h3 style="margin-top:0;">一、你走过的路</h3>
+      <div id="journeyList" class="summary-list"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="seal-corner">法</div>
+      <h3 style="margin-top:0;">二、三法对照</h3>
+      <table class="summary-table">
+        <thead>
+          <tr><th>方法</th><th>先求谁</th><th>关键一步</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>假设法</td><td>蹄灵（兔）</td><td>差额 ÷ 2</td></tr>
+          <tr><td>一元一次方程</td><td>羽灵（鸡）</td><td>2x + 4(总头数 − x) = 总脚数</td></tr>
+          <tr><td>二元一次方程组</td><td>蹄灵（兔）</td><td>两式相减消 x，2y = 差</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="seal-corner">诀</div>
+      <h3 style="margin-top:0;">三、核心公式</h3>
+      <p class="gu" style="text-align:center;font-size:22px;color:var(--cinnabar);margin:14px 0;">
+        总脚数 = 2 × 总头数 + 2 × 兔数
+      </p>
+      <p class="pu">反过来：兔数 = (总脚数 − 2 × 总头数) ÷ 2；鸡数 = 总头数 − 兔数。</p>
+      <p class="pu" style="background:rgba(178,58,46,.07);border-left-color:var(--cinnabar);">
+        可解条件：总脚数必须是<b>偶数</b>，且介于 2×总头数 与 4×总头数 之间，否则无解。
+      </p>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="seal-corner">迁</div>
+      <h3 style="margin-top:0;">四、同类迁移</h3>
+      <p class="pu">这些题和鸡兔同笼的数学结构完全相同，都是“两类对象 × 两个总量”。</p>
+      <div class="summary-list">
+        <div>🛶 <b>大舟小舟</b> —— 大舟 ≈ 兔（载得多），小舟 ≈ 鸡</div>
+        <div>🪙 <b>二角五角</b> —— 五角 ≈ 兔（值钱多），二角 ≈ 鸡</div>
+        <div>🎯 <b>射箭得分</b> —— 中靶 ≈ 兔（分高），脱靶 ≈ 鸡（但扣分，起点为负）</div>
+        <div>🛺 <b>三轮自行车</b> —— 三轮 ≈ 兔（轮多），自行车 ≈ 鸡</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="seal-corner">术</div>
+      <h3 style="margin-top:0;">五、所得四术</h3>
+      <div class="skilltree">
+        <div class="skill on">基准术</div>
+        <div class="skill on">替换术</div>
+        <div class="skill on">验证术</div>
+        <div class="skill on">迁移术</div>
+      </div>
+    </div>
+
+    <div class="center" style="margin-top:22px;">
+      <button class="btn green" id="sealBtn" onclick="sealArchive()">封 存 档 案</button>
+    </div>
+    <div class="msg" id="sumMsg"></div>
+
+    <div class="center" id="restartBox" style="display:none;margin-top:20px;">
+      <div class="divider"></div>
+      <p class="gu">此档已封。若欲再试，可重新开始。</p>
+      <p class="pu">档案已经保存在浏览器里。想再练一次，就点下面的按钮重新开始。</p>
+      <button class="btn" onclick="resetGame()">重 新 开 始</button>
+    </div>
+  </div>
+  <div class="footer">云梦泽灵兽司 · 阁主试炼 · 完</div>
+</div>
+
+</div>
+
+<script>
+/* ============ 存储与默认状态 ============ */
+const KEY='yunmengze_v4';
+
+function defaultState(){
+  return {
+    scene:'s-cover',
+    L1:{assumed:false,feet:0,replaced:0,done:false},
+    L2:{done:false,method:null},
+    L3:{c1:false,c2:false,c3:false},
+    hidden:{done:false,case:null},
+    transfer:{done:[false,false,false,false]},
+    summary:{sealed:false}
+  };
+}
+
+let state = defaultState();
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function load(){try{const s=localStorage.getItem(KEY);if(s)state=Object.assign(defaultState(),JSON.parse(s));}catch(e){}}
+
+/* 稳健版重置：清存储 + 重置内存 + 重置 UI，不依赖 reload */
+function resetGame(){
+  if(!confirm('确定要重置全部进度吗？')) return;
+
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  try{ sessionStorage.clear(); }catch(e){}
+
+  state = defaultState();
+  save();
+
+  // 重置输入框与标记
+  document.querySelectorAll('input').forEach(i=>{ i.value=''; i.className=''; });
+  document.querySelectorAll('textarea').forEach(t=>{ t.value=''; });
+  document.querySelectorAll('.stamp').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.msg').forEach(m=>m.className='msg');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+
+  // 恢复 L2 默认标签页
+  const firstTab=document.querySelector('.tab[data-m="hyp"]');
+  if(firstTab) firstTab.classList.add('active');
+  const firstPanel=document.getElementById('p-hyp');
+  if(firstPanel) firstPanel.classList.add('active');
+
+  // 恢复隐藏关默认输入
+  const mkH=document.getElementById('mkH'); if(mkH) mkH.value='12';
+  const mkF=document.getElementById('mkF'); if(mkF) mkF.value='32';
+
+  // 收起所有迁移支架
+  document.querySelectorAll('.mig-scaffold').forEach(s=>s.classList.remove('open'));
+  document.querySelectorAll('.btn-hint').forEach(b=>{
+    b.classList.remove('open');
+    b.textContent='展开支架 ▾';
+  });
+
+  // 隐藏“重新开始”框，恢复“封存”按钮
+  const rb=document.getElementById('restartBox'); if(rb) rb.style.display='none';
+  const sb=document.getElementById('sealBtn'); if(sb) sb.disabled=false;
+
+  // 隐藏所有“进入下一关”按钮
+  ['l2Next','l3Next','mkNext','trNext'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.style.display='none';
+  });
+
+  // 隐藏 L1 答案区，重置按钮状态
+  const l1a=document.getElementById('l1Answer'); if(l1a) l1a.style.display='none';
+  const b1=document.getElementById('l1Btn1'); if(b1) b1.disabled=false;
+  const b2=document.getElementById('l1Btn2'); if(b2) b2.disabled=true;
+  const b3=document.getElementById('l1Btn3'); if(b3) b3.disabled=true;
+
+  // 清空知识总结内容
+  const jl=document.getElementById('journeyList'); if(jl) jl.innerHTML='';
+  const sm=document.getElementById('sumMsg'); if(sm) sm.className='msg';
+
+  // 清空粒子
+  try{ fxCtx.clearRect(0,0,fxCanvas.width,fxCanvas.height); }catch(e){}
+
+  // 回到封面
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const cover=document.getElementById('s-cover');
+  if(cover) cover.classList.add('active');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ 屏幕切换 ============ */
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  state.scene=id; save();
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='s-L1') initL1();
+  if(id==='s-L2') initL2();
+  if(id==='s-L3') initL3();
+  if(id==='s-summary') renderSummary();
+}
+
+/* ============ 粒子 / 印章特效 ============ */
+const fxCanvas=document.getElementById('fx');
+const fxCtx=fxCanvas.getContext('2d');
+function resizeFx(){fxCanvas.width=innerWidth;fxCanvas.height=innerHeight;}
+addEventListener('resize',resizeFx);resizeFx();
+
+function launchParticles(x,y){
+  const particles=[];
+  for(let i=0;i<90;i++){
+    const angle=Math.random()*Math.PI*2;
+    const speed=Math.random()*9+3;
+    particles.push({
+      x,y,
+      vx:Math.cos(angle)*speed,
+      vy:Math.sin(angle)*speed-4,
+      life:1,
+      decay:0.012+Math.random()*0.01,
+      size:Math.random()*7+3,
+      color:['#c9a227','#b23a2e','#e0bf5c','#d94438'][Math.floor(Math.random()*4)],
+      spin:Math.random()*Math.PI
+    });
+  }
+  function tick(){
+    fxCtx.clearRect(0,0,fxCanvas.width,fxCanvas.height);
+    let alive=false;
+    particles.forEach(p=>{
+      if(p.life<=0)return;
+      alive=true;
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.35; p.vx*=0.99;
+      p.life-=p.decay; p.spin+=0.1;
+      fxCtx.save();
+      fxCtx.globalAlpha=Math.max(p.life,0);
+      fxCtx.translate(p.x,p.y);
+      fxCtx.rotate(p.spin);
+      fxCtx.fillStyle=p.color;
+      fxCtx.beginPath();
+      fxCtx.arc(0,0,p.size*p.life,0,Math.PI*2);
+      fxCtx.fill();
+      fxCtx.restore();
+    });
+    if(alive){requestAnimationFrame(tick);}
+    else{fxCtx.clearRect(0,0,fxCanvas.width,fxCanvas.height);}
+  }
+  tick();
+}
+function celebrate(x,y){
+  const ov=document.getElementById('sealOverlay');
+  ov.classList.remove('show');
+  void ov.offsetWidth;
+  ov.classList.add('show');
+  setTimeout(()=>ov.classList.remove('show'),1700);
+  launchParticles(x||innerWidth/2, y||innerHeight/2);
+  setTimeout(()=>launchParticles(innerWidth*0.3, innerHeight*0.6),120);
+  setTimeout(()=>launchParticles(innerWidth*0.7, innerHeight*0.6),240);
+}
+function cardPulse(el){
+  if(!el)return;
+  el.classList.remove('card-success');
+  void el.offsetWidth;
+  el.classList.add('card-success');
+}
+
+/* ============ 通用 ============ */
+function setStamp(id,on){const el=document.getElementById(id);if(el)el.classList.toggle('on',on);}
+function showMsg(id,gu,pu,type){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.className='msg show '+(type||'');
+  el.innerHTML='<div class="m-gu">'+gu+'</div><div class="m-pu">'+pu+'</div>';
+}
+function hideMsg(id){const el=document.getElementById(id);if(el)el.className='msg';}
+
+/* ============ 诊断 ============ */
+function diagnose(head,feet){
+  if(feet%2!==0) return {gu:'足数为奇，此案有诈。',pu:'脚的总数必须是偶数，因为鸡 2 脚、兔 4 脚都是偶数。',ok:false};
+  if(feet<2*head) return {gu:'纵使全为羽灵，亦不止此足数。',pu:'就算全是鸡，也至少有 '+(2*head)+' 只脚，数据不对。',ok:false};
+  if(feet>4*head) return {gu:'纵使全为蹄灵，亦不至此足数。',pu:'就算全是兔，也最多只有 '+(4*head)+' 只脚，数据不对。',ok:false};
+  const rabbit=(feet-2*head)/2, chicken=head-rabbit;
+  if(!Number.isInteger(rabbit)) return {gu:'蹄灵数不可为半，必有谬误。',pu:'兔的数量必须是整数，检查是否忘记除以 2。',ok:false};
+  if(rabbit<0||chicken<0) return {gu:'数量不可为负，检查假设方向。',pu:'鸡或兔不能是负数，检查减法方向。',ok:false};
+  return {gu:'证据链成立，准予结案。',pu:'推理正确。羽灵 '+chicken+' 只，蹄灵 '+rabbit+' 只。',ok:true,chicken,rabbit};
+}
+
+/* ============ L1 ============ */
+function buildHerd(){
+  const herd=document.getElementById('l1Herd');
+  herd.innerHTML='';
+  for(let i=0;i<8;i++){
+    const d=document.createElement('div');
+    d.className='animal chick';
+    d.textContent='🐔';
+    d.dataset.idx=i;
+    herd.appendChild(d);
+  }
+}
+function initL1(){
+  state.L1={assumed:false,feet:0,replaced:0,done:false};
+  document.getElementById('l1Feet').textContent='0';
+  document.getElementById('l1Bar').style.width='0%';
+  document.getElementById('l1Btn1').disabled=false;
+  document.getElementById('l1Btn2').disabled=true;
+  document.getElementById('l1Btn3').disabled=true;
+  document.getElementById('l1Answer').style.display='none';
+  hideMsg('l1Msg');
+  ['st-hypothesis','st-difference','st-replacement','st-verification'].forEach(s=>setStamp(s,false));
+  buildHerd();
+}
+function l1Assume(){
+  state.L1.assumed=true;
+  state.L1.feet=16;
+  document.getElementById('l1Feet').textContent='16';
+  document.getElementById('l1Bar').style.width=(16/32*100)+'%';
+  setStamp('st-hypothesis',true);
+  showMsg('l1Msg','先立基准：八首全为羽灵，得十六足。','先假设全是鸡：2 × 8 = 16 只脚。','good');
+  document.getElementById('l1Btn1').disabled=true;
+  document.getElementById('l1Btn2').disabled=false;
+}
+function l1Replace(){
+  if(state.L1.feet>=26) return;
+  state.L1.feet+=2; state.L1.replaced++;
+  document.getElementById('l1Feet').textContent=state.L1.feet;
+  document.getElementById('l1Bar').style.width=(state.L1.feet/32*100)+'%';
+  setStamp('st-replacement',true);
+  const herd=document.querySelectorAll('#l1Herd .animal');
+  const idx=state.L1.replaced-1;
+  if(herd[idx]){
+    herd[idx].classList.add('flip');
+    setTimeout(()=>{
+      herd[idx].classList.remove('chick');
+      herd[idx].classList.add('rab');
+      herd[idx].textContent='🐰';
+    },200);
+  }
+  if(state.L1.feet===26){
+    setStamp('st-difference',true);
+    document.getElementById('l1Btn2').disabled=true;
+    document.getElementById('l1Btn3').disabled=false;
+    showMsg('l1Msg','足数已合！差额为十，每换一蹄灵增二足。','脚数到 26 了！差额 10，每换一只兔多 2 只脚。','good');
+  }else{
+    showMsg('l1Msg','换一蹄灵，足增二。今有'+state.L1.feet+'足。','每换一只兔，脚数加 2，现在是 '+state.L1.feet+' 只脚。','good');
+  }
+}
+function l1Verify(){
+  state.L1.done=true;
+  setStamp('st-verification',true);
+  document.getElementById('l1Answer').style.display='block';
+  showMsg('l1Msg','四印俱全，初案结。','四枚印章都亮了，第一关通过。','good');
+  celebrate(innerWidth*0.5, innerHeight*0.55);
+  cardPulse(document.getElementById('l1Card'));
+  save();
+}
+
+/* ============ L2 ============ */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById('p-'+t.dataset.m).classList.add('active');
+  });
+});
+function initL2(){
+  ['st2-hypothesis','st2-difference','st2-replacement','st2-verification'].forEach(s=>setStamp(s,false));
+  document.getElementById('l2Next').style.display='none';
+  hideMsg('l2Msg');
+}
+function l2Pass(){
+  state.L2.done=true;
+  const active=document.querySelector('.tab.active');
+  if(active) state.L2.method=active.dataset.m;
+  save();
+  ['st2-hypothesis','st2-difference','st2-replacement','st2-verification'].forEach(s=>setStamp(s,true));
+  document.getElementById('l2Next').style.display='inline-block';
+  showMsg('l2Msg','四印俱全，中案结。可入终案。','推理完整，第二关通过，可以进入第三关。','good');
+  celebrate(innerWidth*0.5, innerHeight*0.55);
+}
+function chkNum(id,val,stampId){
+  const el=document.getElementById(id);
+  const ok=parseInt(el.value)===val;
+  el.className=ok?'ok':'bad';
+  if(ok&&stampId)setStamp(stampId,true);
+  return ok;
+}
+function checkHyp(){
+  let ok=true;
+  ok=chkNum('h1',70,'st2-hypothesis')&&ok;
+  ok=chkNum('h2',24,'st2-difference')&&ok;
+  ok=chkNum('h3',2,'st2-replacement')&&ok;
+  ok=chkNum('h4',12)&&ok;
+  ok=chkNum('h5',23,'st2-verification')&&ok;
+  if(ok){l2Pass();}
+  else{showMsg('l2Msg','案有疑点，请查批注。','有地方算错了，看看每个空下面的普通话解释。','bad');}
+}
+function checkLin(){
+  let ok=true;
+  const l1=document.getElementById('l1');
+  const v=l1.value.trim().replace(/\s/g,'');
+  if(v==='35-x'||v==='35−x'){l1.className='ok';setStamp('st2-hypothesis',true);}
+  else{l1.className='bad';ok=false;}
+  ok=chkNum('l2',94,'st2-difference')&&ok;
+  ok=chkNum('l3',23,'st2-replacement')&&ok;
+  ok=chkNum('l4',12,'st2-verification')&&ok;
+  if(ok){l2Pass();}
+  else{showMsg('l2Msg','案有疑点，请查批注。','检查一下方程和解方程的过程。','bad');}
+}
+function checkSys(){
+  let ok=true;
+  ok=chkNum('s1',35,'st2-hypothesis')&&ok;
+  ok=chkNum('s2',94,'st2-difference')&&ok;
+  ok=chkNum('s3',24,'st2-replacement')&&ok;
+  ok=chkNum('s4',12)&&ok;
+  ok=chkNum('s5',23,'st2-verification')&&ok;
+  if(ok){l2Pass();}
+  else{showMsg('l2Msg','案有疑点，请查批注。','检查一下消元过程，2y = 24。','bad');}
+}
+
+/* ============ L3 ============ */
+function initL3(){
+  ['m1','m2','m3'].forEach(id=>hideMsg(id));
+  document.getElementById('l3Next').style.display='none';
+  state.L3={c1:false,c2:false,c3:false};
+}
+function judge(n,ans){
+  if(n===1){
+    if(ans==='no'){
+      state.L3.c1=true;
+      showMsg('m1','判曰：足数为奇，此案无解。','31 是奇数，鸡 2 脚、兔 4 脚都是偶数，所以无解。','good');
+      celebrate(innerWidth*0.5,innerHeight*0.5);
+    }else{showMsg('m1','判曰：足数应偶，再思之。','31 是奇数，不可能由 2 和 4 相加得到。','bad');}
+  }
+  if(n===2){
+    if(ans==='ok'){
+      state.L3.c2=true;
+      showMsg('m2','判曰：可解。龟八，鹤十二。','龟 8 只，鹤 12 只。假设全是鹤，2×20=40，差 16，每换一只龟多 2 脚，龟=16÷2=8。','good');
+      celebrate(innerWidth*0.5,innerHeight*0.5);
+    }else{showMsg('m2','判曰：此案可解，再算之。','这道题可以算出整数答案，再试试。','bad');}
+  }
+  if(n===3){
+    if(ans==='ok'){
+      state.L3.c3=true;
+      showMsg('m3','判曰：可解。自行车七，三轮车八。','自行车 7 辆，三轮车 8 辆。假设全是自行车，2×12=24，差 8，每换一辆三轮车多 1 轮，三轮车=8÷1=8。','good');
+      celebrate(innerWidth*0.5,innerHeight*0.5);
+    }else{showMsg('m3','判曰：此案可解，再算之。','这道题可以算出整数答案，再试试。','bad');}
+  }
+  if(state.L3.c1&&state.L3.c2&&state.L3.c3){
+    document.getElementById('l3Next').style.display='inline-block';
+    save();
+  }
+}
+
+/* ============ 隐藏关 ============ */
+function makeCase(){
+  const h=parseInt(document.getElementById('mkH').value);
+  const f=parseInt(document.getElementById('mkF').value);
+  if(isNaN(h)||isNaN(f)||h<=0){showMsg('mkMsg','请填首数与足数。','请输入头数和脚数。','bad');return;}
+  const d=diagnose(h,f);
+  if(d.ok){
+    showMsg('mkMsg','可解：羽灵 '+d.chicken+' 只，蹄灵 '+d.rabbit+' 只。','可以算出答案：鸡 '+d.chicken+' 只，兔 '+d.rabbit+' 只。','good');
+    state.hidden.done=true;
+    state.hidden.case={head:h,feet:f,chicken:d.chicken,rabbit:d.rabbit};
+    save();
+    document.getElementById('mkNext').style.display='inline-block';
+    celebrate(innerWidth*0.5,innerHeight*0.55);
+  }else{
+    showMsg('mkMsg','无解：'+d.gu,d.pu,'bad');
+  }
+}
+
+/* ============ 迁移题 ============ */
+function toggleScaffold(n,btn){
+  const el=document.getElementById('sc'+n);
+  el.classList.toggle('open');
+  btn.classList.toggle('open');
+  btn.textContent=el.classList.contains('open')?'收起支架 ▴':'展开支架 ▾';
+}
+function pick(id,val){
+  const el=document.getElementById(id);
+  if(!el) return true;
+  const v=parseInt(el.value);
+  const ok=(v===val);
+  el.className=ok?'ok':'bad';
+  return ok;
+}
+function submitMig(n){
+  let ok=true;
+  if(n===1){ok=pick('sc1a',40)&&ok;ok=pick('sc1b',6)&&ok;ok=pick('sc1c',2)&&ok;ok=pick('sc1d',3)&&ok;ok=pick('sc1e',7)&&ok;}
+  if(n===2){ok=pick('sc2a',45)&&ok;ok=pick('sc2b',24)&&ok;ok=pick('sc2c',21)&&ok;ok=pick('sc2d',3)&&ok;ok=pick('sc2e',7)&&ok;ok=pick('sc2f',5)&&ok;}
+  if(n===3){ok=pick('sc3a',-40)&&ok;ok=pick('sc3b',119)&&ok;ok=pick('sc3c',7)&&ok;ok=pick('sc3d',17)&&ok;ok=pick('sc3e',3)&&ok;}
+  if(n===4){ok=pick('sc4a',30)&&ok;ok=pick('sc4b',8)&&ok;ok=pick('sc4c',1)&&ok;ok=pick('sc4d',8)&&ok;ok=pick('sc4e',7)&&ok;}
+  if(ok){
+    state.transfer.done[n-1]=true; save();
+    showMsg('tm'+n,'判曰：正解，此案已结。','答对了！你已经把鸡兔同笼的方法迁移到这道题上了。','good');
+    celebrate(innerWidth*0.5,innerHeight*0.55);
+  }else{
+    showMsg('tm'+n,'判曰：尚有谬误，请再核对支架各步。','有地方算错了，对照支架每一步的普通话解释再检查一下。','bad');
+  }
+  if(state.transfer.done.every(Boolean)){
+    document.getElementById('trNext').style.display='inline-block';
+  }
+}
+
+/* ============ 知识总结 ============ */
+function methodName(m){
+  return ({hyp:'假设法', lin:'一元一次方程', sys:'二元一次方程组'})[m] || '未记录';
+}
+function renderSummary(){
+  const L=document.getElementById('journeyList');
+  const m=methodName(state.L2.method);
+  const transCount=state.transfer.done.filter(Boolean).length;
+  const hidden=state.hidden.case;
+  let html='';
+  html+='<div>· <b>初案</b>（首 8 足 26）：用脚数条完成，四印俱全。</div>';
+  html+='<div>· <b>中案</b>（首 35 足 94）：你选的方法是 <b>'+m+'</b>。</div>';
+  html+='<div>· <b>终案</b>：审结三卷宗 —— 足数为奇无解、龟鹤可解、三轮车可解。</div>';
+  if(hidden){
+    html+='<div>· <b>自撰谜案</b>：首 '+hidden.head+' 足 '+hidden.feet+' → 羽灵 '+hidden.chicken+' 只，蹄灵 '+hidden.rabbit+' 只。</div>';
+  }else{
+    html+='<div>· <b>自撰谜案</b>：未填写。</div>';
+  }
+  html+='<div>· <b>万题阁</b>：完成 <b>'+transCount+' / 4</b> 道迁移题。</div>';
+  L.innerHTML=html;
+  if(state.summary && state.summary.sealed){
+    const btn=document.getElementById('sealBtn');
+    if(btn){btn.disabled=true;}
+    document.getElementById('restartBox').style.display='block';
+  }
+}
+function sealArchive(){
+  state.summary.sealed=true;
+  save();
+  showMsg('sumMsg','档案已封存于本地。','总结已经保存在你的浏览器里，可截图或转交老师。','good');
+  celebrate(innerWidth*0.5, innerHeight*0.4);
+  document.getElementById('sealBtn').disabled=true;
+  document.getElementById('restartBox').style.display='block';
+}
+
+/* ============ 启动 ============ */
+load();
+save();
+</script>
+</body>
+</html>
