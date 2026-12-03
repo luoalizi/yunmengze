@@ -436,8 +436,37 @@
 </div></div>
 <div class="cheer-mask" id="cheer-mask"><div class="cheer" id="cheer-box"></div></div>
 
-<a class="npc-fab" href="https://www.coze.cn/store/agent/7714677409479917609?bot_id=true" target="_blank" rel="noopener noreferrer" title="你的智能体助手" aria-label="明镜 · 你的智能体助手"><span class="npc-name">明镜</span><span class="npc-tip">你的智能体助手</span></a>
+<button class="npc-fab" id="npc-fab" type="button" title="你的智能体助手" aria-label="明镜 · 你的智能体助手" onclick="openMingjing()"><span class="npc-name">明镜</span><span class="npc-tip">你的智能体助手</span></button>
 
+<!-- Coze Chat SDK：内嵌明镜智能体（加载脚本，点击时才初始化，避免鉴权弹窗干扰答题） -->
+<script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.19/libs/cn/index.js"></script>
+<script>
+/* 明镜智能体：点击时初始化 Coze WebChatClient；失败则回退商店链接 */
+let mingjingClient=null;
+const NPC_FALLBACK='https://www.coze.cn/store/agent/7714677409479917609?bot_id=true';
+const NPC_TOKEN='pat_S4k451ajPehOS2EzNahRqvtWFMDtO4Gfbxa2vznt8jAm22hlsRXEgOrvIZA64Ms6';
+function openMingjing(){
+  /* 优先：SDK 内嵌聊天窗。同步初始化，避免异步回调被弹窗拦截 */
+  if(!mingjingClient && window.CozeWebSDK && window.CozeWebSDK.WebChatClient){
+    try{
+      mingjingClient=new CozeWebSDK.WebChatClient({
+        config:{type:'bot',bot_id:'7714677409479917609',isIframe:false},
+        componentProps:{title:'明镜',lang:'zh-CN',layout:'pc'},
+        auth:{type:'token',token:NPC_TOKEN,onRefreshToken:function(){return NPC_TOKEN}},
+        ui:{base:{zIndex:1200}}
+      });
+      /* 隐藏 SDK 自带悬浮球，仅保留自定义“明镜”徽章 */
+      const st=document.createElement('style');
+      st.textContent='#coze-chat-sdk [class*="float"],#coze-chat-sdk [class*="bubble"],coze-chat-app [class*="float"],coze-chat-app [class*="bubble"]{display:none!important}';
+      document.head.appendChild(st);
+    }catch(e){console.warn('[明镜] SDK 初始化失败',e);mingjingClient=null}
+  }
+  if(mingjingClient && typeof mingjingClient.open==='function'){
+    try{mingjingClient.open();return}catch(e){console.warn('[明镜] 打开聊天窗失败',e)}
+  }
+  window.open(NPC_FALLBACK,'_blank','noopener,noreferrer');
+}
+</script>
 <script>
 /* ==================== 案卷数据 ==================== */
 const LEVELS={
