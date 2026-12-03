@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>侵权责任 · 归责原则案件审查庭</title>
+<style>
+  :root{
+    /* 主色：深海军蓝 + 法槌木 */
+    --navy:#162b45;--navy-2:#214066;--navy-line:#0f1e30;
+    --walnut:#4a3322;--walnut-2:#2e1f14;
+    /* 纸张：米白 + 牛皮纸 */
+    --cream:#faf6ec;--kraft:#efe4ce;--kraft-deep:#e3d3b4;
+    /* 语义色（保留原名，供内联样式引用） */
+    --ink:#223047;--ink-soft:#4c5a6e;--ink-faint:#8a8f9a;--line:#dccfb4;
+    --paper:#fffdf8;--paper-soft:#f7f0e2;--brand:#9b2f2f;--brand-soft:#fbecea;
+    --field:#1f6b54;--field-soft:#e7f2ec;--blue:#2d5483;--blue-soft:#eaf0f8;
+    --amber:#9a6418;--amber-soft:#fbf3e2;--gold:#c9a227;
+    /* 纹理素材 */
+    --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+    --clip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 42'%3E%3Cpath d='M6 34V10a4 4 0 0 1 8 0v22a6 6 0 0 1-12 0V12a2 2 0 0 1 4 0v20' fill='none' stroke='%238d97a4' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M6 34V10a4 4 0 0 1 8 0v22a6 6 0 0 1-12 0V12a2 2 0 0 1 4 0v20' fill='none' stroke='%23d8dee7' stroke-width='.8' stroke-linecap='round'/%3E%3C/svg%3E");
+    --gavel-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='rotate(-40 32 32)' fill='%23fff'%3E%3Crect x='10' y='19' width='44' height='18' rx='3'/%3E%3Crect x='10' y='19' width='7' height='18'/%3E%3Crect x='47' y='19' width='7' height='18'/%3E%3Crect x='28' y='36' width='8' height='24' rx='3'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;
+    background-color:var(--kraft);
+    background-image:var(--noise),radial-gradient(ellipse at 15% 0%,#fffdf6 0%,#f7f0e1 46%,#eaddc1 100%);
+    background-attachment:fixed}
+  .deck{max-width:1080px;margin:0 auto;padding:22px 24px 80px}
+  /* 深色木质纹理顶栏 */
+  .topbar{background:
+      repeating-linear-gradient(91deg,rgba(0,0,0,.10) 0 1px,transparent 1px 7px,rgba(255,255,255,.03) 7px 8px,transparent 8px 19px),
+      repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 5px),
+      linear-gradient(180deg,#4a3322 0%,#38261a 48%,#2b1c12 100%);
+    color:#f6ecd9;padding:14px 24px;border-radius:8px;border:1px solid #24170e;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -2px 6px rgba(0,0,0,.3),0 8px 20px rgba(40,26,14,.26);position:relative}
+  .topbar::after{content:'';position:absolute;left:10px;right:10px;top:50%;height:1px;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(201,162,39,.28),transparent)}
+  .topbar h1{font-size:17px;font-weight:600;letter-spacing:1px;display:flex;align-items:center;gap:10px;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+  .gavel{width:31px;height:31px;flex-shrink:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+  .topbar .sub{font-size:12px;opacity:.74;letter-spacing:.5px}
+  /* 流程进度：档案检索条 */
+  .progress{background:linear-gradient(180deg,#fffdf7,#f7f0e2);border:1px solid var(--line);border-radius:8px;padding:12px 20px;margin-bottom:20px;display:flex;align-items:center;gap:4px;box-shadow:0 2px 8px rgba(90,70,40,.08),inset 0 1px 0 #fff}
+  .pstep{flex:1;text-align:center;position:relative}
+  .pstep .dot{width:28px;height:28px;border-radius:50%;background:#e9e0cc;color:#9c9077;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;position:relative;z-index:1;border:2px solid #fffdf8;box-shadow:0 0 0 1px var(--line),inset 0 -2px 3px rgba(0,0,0,.05)}
+  .pstep .lbl{display:block;font-size:11px;color:var(--ink-faint);margin-top:3px}
+  .pstep::after{content:'';position:absolute;top:14px;left:0;right:0;height:2px;background:var(--kraft-deep);z-index:0}
+  .pstep:first-child::after{left:50%}.pstep:last-child::after{right:50%}
+  .pstep.done .dot{background:var(--field);color:#fff;box-shadow:0 0 0 1px var(--field),inset 0 -2px 3px rgba(0,0,0,.15)}.pstep.done::after{background:var(--field)}
+  .pstep.cur .dot{background:var(--brand);color:#fff;box-shadow:0 0 0 1px var(--brand),0 0 0 4px rgba(155,47,47,.12)}.pstep.cur .lbl{color:var(--brand);font-weight:700}
+  /* 四案全归档后的荣誉节点 */
+  .pstep.award{display:none}
+  .progress:not(.champion) .pstep[data-step="5"]::after{right:50%}
+  .progress.champion .pstep.award{display:block}
+  .progress.champion .pstep.award .dot{background:linear-gradient(145deg,#f7dd97,#c99b32);color:#5b3f12;border-color:#fff6d8;box-shadow:0 0 0 1px #c99b32,0 0 0 4px rgba(201,155,50,.18);font-size:14px}
+  .progress.champion .pstep.award.cur .lbl{color:#9a6f16;font-weight:700}
+  .progress.champion .pstep.award::after{background:var(--field)}
+  .screen{display:none;animation:rise .35s ease both}.screen.active{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  /* 纸张面板 + 金属夹边 */
+  .panel{background:var(--paper);border:1px solid #d8cab0;border-radius:8px;margin-bottom:18px;overflow:hidden;position:relative;box-shadow:0 4px 14px rgba(70,55,30,.11),inset 0 1px 0 rgba(255,255,255,.9)}
+  .panel::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--navy),var(--navy-2));z-index:1}
+  .panel-head{padding:14px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#f4ecda,#eee3cc);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .panel-head .idx{font-size:11px;font-weight:700;color:var(--brand);letter-spacing:1.5px}
+  .panel-head h2{font-size:18px;font-weight:700;color:var(--navy)}
+  .panel-head .hint{margin-left:auto;font-size:12px;color:var(--ink-faint)}
+  .panel-body{padding:19px 22px 24px}
+  .lead{font-size:14px;color:var(--ink-soft);margin-bottom:15px}.lead b{color:var(--ink)}
+  /* 便利贴式提示（折角） */
+  .aim{background:linear-gradient(160deg,#fff9d9,#fdf1b9);border:1px solid #e6d386;border-left:3px solid var(--gold);padding:11px 16px;border-radius:2px 6px 6px 2px;font-size:13px;color:#6e5918;margin-bottom:15px;position:relative;box-shadow:0 3px 8px rgba(120,95,30,.11)}
+  .aim::after{content:'';position:absolute;bottom:0;right:0;border-width:0 0 14px 14px;border-style:solid;border-color:transparent transparent #e6d386 transparent}
+  .warnbox{background:linear-gradient(160deg,#fff6e6,#fae9d0);border:1px solid #e6caa2;border-left:3px solid var(--brand);padding:11px 16px;border-radius:2px 6px 6px 2px;font-size:13px;color:#7a4a1a;margin-bottom:15px}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:4px}
+  .btn{border:1px solid rgba(0,0,0,.16);border-radius:6px;padding:11px 22px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s,opacity .15s;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 2px 5px rgba(0,0,0,.1)}
+  .btn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 5px 13px rgba(0,0,0,.15)}
+  .btn.primary{background:linear-gradient(180deg,#a83636,#8b2626);color:#fff;border-color:#6e1d1d}
+  .btn.ghost{background:linear-gradient(180deg,#fffdf8,#f4eddd);color:var(--ink-soft);border:1px solid var(--line)}
+  .btn.green{background:linear-gradient(180deg,#23775d,#1a5c48);color:#fff;border-color:#154a3a}
+  .btn.blue{background:linear-gradient(180deg,#315f92,#234a75);color:#fff;border-color:#1c3b5e}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}.btn.lg{padding:14px 32px;font-size:15px}
+
+  /* 封面：深海军蓝档案夹 */
+  .cover{background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 8px),
+      linear-gradient(140deg,#162b45 0%,#214066 55%,#142438 100%);
+    color:#fff;border:1px solid var(--navy-line);border-radius:8px;padding:34px 38px 30px;position:relative;overflow:hidden;
+    box-shadow:0 10px 28px rgba(20,40,65,.26),inset 0 1px 0 rgba(255,255,255,.1)}
+  .cover::after{content:'';position:absolute;right:-18px;bottom:-58px;width:230px;height:230px;background:var(--gavel-mark) no-repeat center/contain;opacity:.065}
+  .cover .kicker{font-size:12px;letter-spacing:5px;color:var(--gold);opacity:.92;margin-bottom:10px}
+  .cover h2{font-size:32px;letter-spacing:3px;font-weight:700;margin-bottom:8px;position:relative;z-index:1}
+  .cover .subtitle{font-size:14px;opacity:.75;margin-bottom:20px}
+  .cover .brief{max-width:740px;font-size:13px;line-height:1.9;opacity:.86;background:rgba(255,255,255,.06);border-left:2px solid var(--gold);padding:15px 19px;border-radius:0 6px 6px 0;position:relative;z-index:1}
+  .docket-hint{display:flex;align-items:center;gap:10px;background:linear-gradient(160deg,#eef6f0,#e3f0e8);border:1px solid #c9e0d2;border-radius:6px;padding:10px 16px;margin:16px 0 4px;font-size:13px;color:var(--field);box-shadow:0 2px 6px rgba(40,90,70,.07)}
+  .level-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  @media(max-width:820px){.level-grid{grid-template-columns:1fr}}
+  /* 案卷卡：回形针 + 纸张纹理 */
+  .lv{border:1px solid #d5c6a8;border-radius:6px;background:linear-gradient(160deg,#fffdf7,#f8f1e2);overflow:visible;position:relative;transition:transform .15s,box-shadow .15s;box-shadow:0 4px 12px rgba(70,55,30,.12),inset 0 0 30px rgba(180,150,90,.04)}
+  .lv::after{content:'';position:absolute;top:-11px;right:30px;width:17px;height:36px;background:var(--clip) no-repeat center/contain;z-index:3;pointer-events:none}
+  .lv:hover{transform:translateY(-3px) rotate(-.25deg);box-shadow:0 11px 24px rgba(70,55,30,.2)}
+  .lv .lvtop{padding:13px 17px;background:linear-gradient(180deg,var(--navy-2),var(--navy));color:#f5ecda;display:flex;align-items:center;gap:11px;flex-wrap:wrap;border-radius:5px 5px 0 0;border-bottom:2px solid var(--gold)}
+  .lv .lvno{font-size:19px;font-weight:700;color:var(--gold)}
+  .lv .lvtop h3{font-size:15px;font-weight:600}
+  .lv .lvtype{font-size:11px;opacity:.68;margin-left:auto}
+  .lv .caseno{font-size:11px;color:var(--gold);letter-spacing:1px;width:100%;margin-top:-4px}
+  .lv .lvbody{padding:14px 17px}
+  .lv .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .lv .tags span{font-size:11px;background:var(--paper-soft);border:1px solid var(--line);border-radius:3px;padding:3px 9px;color:var(--ink-soft)}
+  .lv .meta{font-size:12px;color:var(--ink-faint);line-height:1.8;margin-bottom:12px}
+  .lv .meta b{color:var(--ink-soft)}
+  .lv .lvfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .lv .status{font-size:11px;font-weight:700;color:var(--ink-faint)}
+  .lv .status.pass{color:var(--field)}.lv .status.fail{color:var(--brand)}
+  .lv .best{font-size:11px;font-weight:700;color:#8f2323;background:radial-gradient(circle at 35% 30%,#fbe0d5,#f3c9c1);border:1px solid #d99a92;border-radius:2px 10px 2px 10px;padding:3px 10px;transform:rotate(-4deg);box-shadow:0 2px 4px rgba(140,40,40,.14)}
+  .lv .btn{padding:7px 14px;font-size:12px}
+  .lv.l4 .lvtop{background:linear-gradient(120deg,#6b2020,#9b2f2f);border-bottom-color:var(--gold)}
+
+  /* 卷宗正文：装订线 + 纸张纹理 + 火漆印章 */
+  /* 卷宗正文：淡黄宣纸肌理 + 外框描边阴影 */
+  .dossier{background:var(--noise),
+      repeating-linear-gradient(0deg,rgba(150,120,60,.028) 0 1px,transparent 1px 4px),
+      repeating-linear-gradient(90deg,rgba(150,120,60,.022) 0 1px,transparent 1px 6px),
+      linear-gradient(160deg,#fbf5e5,#f2e7c9);
+    border:1px solid #c9b58c;border-radius:6px;padding:23px 25px 86px 34px;position:relative;
+    box-shadow:0 8px 22px rgba(80,60,30,.16),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 0 50px rgba(180,150,90,.14)}
+  .dossier::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:1px;background:repeating-linear-gradient(180deg,#c3ae80 0 6px,transparent 6px 14px)}
+  /* 火漆印章固定在卷宗底部留白区，不遮挡正文 */
+  .dossier .stamp{position:absolute;bottom:15px;right:22px;width:58px;height:58px;border-radius:50%;z-index:4;
+    background:radial-gradient(circle at 34% 30%,#c45858 0%,#a32d2d 48%,#761c1c 100%);
+    border:2px solid #8f2323;box-shadow:0 4px 11px rgba(100,25,25,.34),inset 0 2px 4px rgba(255,255,255,.28),inset 0 -4px 7px rgba(0,0,0,.28);
+    color:#fbe0d5;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.45;letter-spacing:1px;transform:rotate(-11deg)}
+  .dossier .stamp::after{content:'';position:absolute;inset:5px;border:1px dashed rgba(255,255,255,.36);border-radius:50%}
+  .dossier .stamp.blue{width:50px;height:50px;bottom:19px;right:86px;transform:rotate(9deg);font-size:9px;
+    background:radial-gradient(circle at 34% 30%,#6594c9 0%,#2d5483 48%,#1b3a60 100%);border-color:#234a75;color:#e0ecfa;
+    box-shadow:0 4px 10px rgba(30,60,100,.3),inset 0 2px 4px rgba(255,255,255,.3),inset 0 -4px 7px rgba(0,0,0,.25)}
+  @media(max-width:620px){.dossier .stamp.blue{display:none}}
+  .dossier .meta{font-size:12px;color:var(--ink-faint);margin-bottom:13px;letter-spacing:1px;padding-right:0}
+  .dossier p{font-size:14px;line-height:2.1;margin-bottom:9px}
+  .dossier .src{border-bottom:1px dashed #c9b98f;cursor:default;transition:background .2s}
+  .dossier .src.hl{background:#ffe9a8;box-shadow:0 0 0 3px #ffe9a8;border-radius:3px;animation:flash 1s ease 2}
+  @keyframes flash{0%,100%{background:#ffe9a8}50%{background:#fff3cc}}
+  .dossier .q{margin-top:17px;padding:15px 18px;background:linear-gradient(160deg,#fdf0ee,#f9e3e0);border-radius:4px;border:1px solid #e6bdb9;border-left:3px solid var(--brand)}
+  .dossier .q .qlabel{font-size:11px;font-weight:700;color:var(--brand);letter-spacing:2px;margin-bottom:5px}
+  .dossier .q p{margin:0;font-weight:600;font-size:14px}
+
+  .stage-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){.stage-grid{grid-template-columns:1fr}}
+  .pool,.dropzone{border:1px solid #d8cab0;border-radius:6px;padding:14px;background:var(--noise),linear-gradient(180deg,#fdf9ef,#f6eeda);min-height:300px;box-shadow:inset 0 1px 4px rgba(90,70,40,.06)}
+  .zone-title{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--ink-soft);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+  .zone-title .count{font-size:11px;color:#8f2323;background:radial-gradient(circle at 35% 30%,#fbe0d5,#f3c9c1);border:1px solid #d99a92;padding:2px 9px;border-radius:2px 9px 2px 9px;transform:rotate(-3deg)}
+  /* 材料卡：带装订孔的档案纸 */
+  .doc-card{background:linear-gradient(180deg,#fffdf8,#faf5e9);border:1px solid #ddd0b6;border-left:3px solid var(--blue);border-radius:4px;padding:11px 13px 11px 20px;margin-bottom:9px;font-size:13px;cursor:grab;user-select:none;position:relative;transition:transform .15s,box-shadow .15s;box-shadow:0 2px 5px rgba(70,55,30,.08),inset 0 1px 0 #fff}
+  .doc-card::before{content:'';position:absolute;left:7px;top:50%;width:5px;height:5px;border-radius:50%;background:#cfc2a6;box-shadow:inset 0 1px 2px rgba(0,0,0,.2),0 1px 0 #fff}
+  .doc-card:hover{transform:translateY(-2px) rotate(-.3deg);box-shadow:0 5px 13px rgba(70,55,30,.14),inset 0 1px 0 #fff}
+  .doc-card.selected{border-color:var(--brand);box-shadow:0 0 0 2px rgba(155,47,47,.18),0 4px 10px rgba(70,55,30,.12)}
+  .doc-card.dragging{opacity:.4}
+  .doc-card.shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+  .dropzone{border:2px dashed #c9bda4;background:var(--noise),linear-gradient(180deg,#f8f2e4,#f2e9d5)}.dropzone.over{border-color:var(--field);background:var(--field-soft)}
+  .drop-hint{color:var(--ink-faint);font-size:12px;text-align:center;padding:50px 10px}
+  .fact-chip{background:linear-gradient(180deg,#eef6f0,#e4f0e8);border:1px solid #c9e0d2;border-left:3px solid var(--field);border-radius:4px;padding:9px 11px;margin-bottom:8px;font-size:13px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;animation:rise .25s ease both;box-shadow:0 2px 5px rgba(40,90,70,.08)}
+  .fact-chip .rm{cursor:pointer;color:var(--ink-faint);font-size:16px;line-height:1;flex-shrink:0}.fact-chip .rm:hover{color:var(--brand)}
+  .lawpool{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+  .law-card{background:linear-gradient(180deg,#fffdf8,#faf5e9);border:1px solid #ddd0b6;border-radius:4px;padding:12px 14px;font-size:13px;cursor:grab;user-select:none;position:relative;transition:transform .15s,box-shadow .15s;box-shadow:0 2px 5px rgba(70,55,30,.08),inset 0 1px 0 #fff}
+  .law-card::after{content:'';position:absolute;top:-6px;right:18px;width:12px;height:20px;background:var(--clip) no-repeat center/contain;opacity:.7}
+  .law-card:hover{transform:translateY(-2px);box-shadow:0 5px 13px rgba(70,55,30,.14)}
+  .law-card.selected{border-color:var(--brand);box-shadow:0 0 0 2px rgba(155,47,47,.17),0 4px 10px rgba(70,55,30,.12)}
+  .law-card .no{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.5px;display:block;margin-bottom:5px}
+  .law-card .txt{color:var(--ink-soft);font-size:12.5px;line-height:1.65}
+  .law-card.used{opacity:.4;pointer-events:none}
+  /* 归档槽 */
+  .slots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  @media(max-width:820px){.slots{grid-template-columns:1fr}}
+  .slot{border:2px dashed #c9bda4;border-radius:6px;padding:13px;min-height:112px;background:var(--noise),linear-gradient(180deg,#faf6ea,#f3ecda);cursor:pointer;transition:all .15s}
+  .slot:hover{border-color:var(--blue)}.slot.over{border-color:var(--field);background:var(--field-soft)}
+  .slot.filled{border:1px solid var(--field);background:linear-gradient(180deg,#eef6f0,#e4f0e8)}
+  .slot.flash{border-color:var(--brand);background:var(--brand-soft);animation:flash .8s ease 2}
+  .slot .slotname{font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:8px}
+  .slot .slotval{font-size:13px;font-weight:600;color:var(--field)}
+  .slot .slothint{font-size:11px;color:var(--ink-faint)}
+  .slot .clear{float:right;font-size:11px;color:var(--ink-faint)}.slot .clear:hover{color:var(--brand)}
+  /* 判决文书 */
+  .case-stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .cstat{flex:1;min-width:130px;background:linear-gradient(160deg,#fbf5e5,#f2e7c9);border:1px solid #cdb98f;border-radius:5px;padding:9px 13px;box-shadow:0 2px 6px rgba(70,55,30,.07),inset 0 1px 0 rgba(255,255,255,.6)}
+  .cstat .cs-k{display:block;font-size:11px;color:var(--ink-faint);letter-spacing:1px}
+  .cstat .cs-v{display:block;font-size:14px;font-weight:700;color:var(--navy);margin-top:2px}
+  .cstat .cs-v.ok{color:var(--brand)}
+  .lvbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .verdict-block{border:1px solid #d5c6a8;border-radius:6px;margin-bottom:16px;overflow:hidden;box-shadow:0 3px 10px rgba(70,55,30,.09)}
+  .verdict-block .vb-head{background:linear-gradient(180deg,var(--navy-2),var(--navy));color:#f5ecda;padding:12px 18px;font-size:14px;font-weight:600;border-bottom:2px solid var(--gold)}
+  .verdict-block .vb-body{padding:16px 18px;background:linear-gradient(180deg,#fffdf8,#faf5e9)}
+  .chain{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(max-width:820px){.chain{grid-template-columns:1fr}}
+  .chain-item{border:1px solid #ded2ba;border-radius:5px;padding:10px 12px;background:linear-gradient(180deg,#fffdf8,#f9f4e8)}
+  .chain-item.bad{border-color:var(--brand);background:var(--brand-soft);animation:flash .8s ease 2}
+  .chain-item label{font-size:11px;font-weight:700;color:var(--brand);letter-spacing:1px;display:block;margin-bottom:7px}
+  .chain-item select{width:100%;padding:8px;border:1px solid #d9cdb6;border-radius:4px;font-size:12.5px;font-family:inherit;color:var(--ink);background:#fffdf8;line-height:1.5;min-height:76px}
+  .vb-foot{margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .vb-foot .vstate{font-size:12px;color:var(--ink-faint)}.vb-foot .vstate.ok{color:var(--field);font-weight:600}.vb-foot .vstate.bad{color:var(--brand);font-weight:600}
+
+  #toast{position:fixed;left:50%;top:24px;transform:translate(-50%,-20px);background:linear-gradient(180deg,var(--navy-2),var(--navy));color:#f5ecda;padding:11px 20px;border-radius:6px;border:1px solid var(--navy-line);font-size:13px;z-index:999;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:80vw;text-align:center;box-shadow:0 8px 24px rgba(15,30,48,.3)}
+  #toast.show{opacity:1;transform:translate(-50%,0)}#toast.ok{background:linear-gradient(180deg,#23775d,#1a5c48);border-color:#154a3a}#toast.warn{background:linear-gradient(180deg,#b57a22,#936016);border-color:#775014}#toast.bad{background:linear-gradient(180deg,#a83636,#862323);border-color:#6e1d1d}
+  .modal-mask{position:fixed;inset:0;background:rgba(15,27,42,.64);z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:7vh 20px 20px;overflow-y:auto}
+  .modal-mask.show{display:flex;animation:fade .2s}@keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal{background:var(--noise),linear-gradient(160deg,#fffdf8,#f7f0e2);border:1px solid #cdbc9c;border-radius:8px;max-width:660px;width:100%;box-shadow:0 24px 65px rgba(10,20,35,.42);overflow:hidden;animation:rise .25s ease both}
+  .modal .mhead{padding:15px 22px;background:linear-gradient(180deg,var(--navy-2),var(--navy));color:#f5ecda;border-bottom:2px solid var(--gold);font-size:15px;font-weight:700;display:flex;align-items:center;gap:9px}
+  .modal .mhead.warn{background:linear-gradient(180deg,#b57a22,#936016)}.modal .mhead.bad{background:linear-gradient(180deg,#a83636,#862323)}.modal .mhead.ok{background:linear-gradient(180deg,#23775d,#1a5c48)}
+  .modal .mbody{padding:18px 24px 12px;font-size:14px;line-height:1.9;color:var(--ink-soft)}
+  .modal .mbody strong{color:var(--ink)}
+  .modal .msec{margin-top:12px;padding:11px 14px;border-radius:0 5px 5px 0;font-size:13px;line-height:1.8}
+  .modal .msec.where{background:linear-gradient(160deg,#f2f6fb,#e9f0f8);border-left:3px solid var(--blue)}
+  .modal .msec.harm{background:linear-gradient(160deg,#fdf0ee,#f9e3e0);border-left:3px solid var(--brand);color:#7a2b2b}
+  .modal .mfoot{padding:8px 24px 20px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+  .modal .mfoot .btn{padding:9px 17px;font-size:13px}
+
+  .cheer-mask{position:fixed;inset:0;background:rgba(15,27,42,.62);z-index:1100;display:none;align-items:center;justify-content:center;padding:20px}
+  .cheer-mask.show{display:flex;animation:fade .2s}
+  /* 核准证书式激励层 */
+  .cheer{background:radial-gradient(circle at 50% 0%,rgba(201,162,39,.14),transparent 62%),linear-gradient(160deg,#fffdf6,#f7efdc);border:2px solid var(--gold);border-radius:8px;max-width:520px;width:100%;padding:28px 30px 24px;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 0 6px rgba(201,162,39,.13),0 24px 70px rgba(0,0,0,.36);animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+  .cheer::before{content:'';position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--navy),var(--gold),var(--navy))}
+  .cheer::after{content:'核准';position:absolute;top:26px;right:24px;width:56px;height:56px;border-radius:50%;border:2px solid rgba(155,47,47,.42);color:rgba(155,47,47,.5);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;transform:rotate(-14deg);pointer-events:none}
+  .cheer .medal{font-size:44px;line-height:1;margin-bottom:8px;animation:bounce .7s ease both}
+  .cheer .medal-gavel{width:52px;height:52px;display:block;margin:0 auto 8px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));animation:bounce .7s ease both}
+  @keyframes bounce{0%{transform:translateY(-18px) scale(.7)}60%{transform:translateY(4px) scale(1.1)}100%{transform:none}}
+  .cheer .ctitle{font-size:21px;font-weight:700;color:var(--navy);margin-bottom:4px}
+  .cheer .cscore{font-size:12px;color:var(--ink-faint);margin-bottom:14px}
+  .cheer .cknow{background:linear-gradient(160deg,#eef6f0,#e4f0e8);border:1px solid #c9e0d2;border-radius:4px;padding:12px 15px;font-size:13px;line-height:1.85;color:#245440;text-align:left;margin-bottom:16px}
+  .cheer .cknow b{color:var(--field)}
+  .cheer .btn{background:linear-gradient(180deg,#23775d,#1a5c48);color:#fff;border-color:#154a3a}
+  .confetti{position:absolute;top:-10px;width:8px;height:14px;opacity:.85;animation:fall 1.5s linear forwards}
+  @keyframes fall{to{transform:translateY(420px) rotate(540deg);opacity:0}}
+
+  /* 结案证书 */
+  .award-panel{display:none;align-items:center;gap:24px;background:linear-gradient(120deg,#fff8e4,#f5e7c2);border:2px solid #c8a34d;border-radius:10px;padding:20px 26px;margin-bottom:18px;box-shadow:0 6px 20px rgba(120,85,20,.18),inset 0 0 24px rgba(255,255,255,.6);position:relative;overflow:hidden}
+  .award-panel.show{display:flex;animation:rise .4s ease both}
+  .award-panel::after{content:'★';position:absolute;right:-8px;bottom:-66px;font-size:180px;color:rgba(180,140,50,.08);line-height:1}
+  .award-medal{font-size:52px;line-height:1;filter:drop-shadow(0 4px 6px rgba(120,80,20,.25));flex-shrink:0}
+  .award-body{flex:1;position:relative;z-index:1}
+  .award-body .kicker{font-size:11px;letter-spacing:3px;color:#9a6f16;font-weight:700}
+  .award-body h3{font-size:24px;color:#5b3f12;margin:4px 0 6px}
+  .award-body p{font-size:13px;line-height:1.8;color:#6b5734}
+  .award-seal{width:70px;height:70px;border-radius:50%;border:2px solid #b8862f;color:#a9791f;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:12px;line-height:1.4;transform:rotate(-12deg);box-shadow:inset 0 0 0 3px #f5e7c2,inset 0 0 0 4px #b8862f;flex-shrink:0;position:relative;z-index:1}
+  @media(max-width:620px){.award-panel{flex-direction:column;text-align:center}.award-seal{margin-top:6px}}
+  .score-hero{background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 9px),
+      linear-gradient(135deg,#162b45,#214066 55%,#162b45);
+    color:#f5ecda;border:1px solid var(--navy-line);border-top:3px solid var(--gold);border-radius:8px;padding:24px 28px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;box-shadow:0 10px 28px rgba(20,40,65,.26)}
+  .score-hero .big{font-size:50px;font-weight:700;line-height:1;color:var(--gold)}.score-hero .big small{font-size:16px;opacity:.6;font-weight:400}
+  .score-hero .verdict-tag{font-size:18px;font-weight:700;margin-bottom:4px}
+  .score-hero .desc{font-size:13px;opacity:.78;max-width:650px}
+  .score-hero.pass .verdict-tag{color:#7fd1a8}.score-hero.fail .verdict-tag{color:#f0a0a0}
+  table.rubric{width:100%;border-collapse:collapse;font-size:13px}
+  table.rubric th,table.rubric td{border-bottom:2px solid #c3ad82;padding:11px 10px;text-align:left;vertical-align:top}
+  table.rubric th{background:linear-gradient(180deg,#f2e9d6,#eadfc8);border-bottom:3px solid #a89065;font-size:12px;color:var(--ink-soft);font-weight:700}
+  table.rubric td.num{font-weight:700;color:var(--brand);white-space:nowrap}
+  .confuse-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:820px){.confuse-grid{grid-template-columns:1fr}}
+  .confuse-item{border:1px solid #ddd0b6;border-left:3px solid var(--gold);border-radius:4px;padding:13px 15px;background:linear-gradient(160deg,#fffdf8,#faf5e9);box-shadow:0 2px 6px rgba(70,55,30,.06)}
+  .confuse-item h4{font-size:13px;margin-bottom:6px;color:var(--amber)}.confuse-item p{font-size:12.5px;color:var(--ink-soft);line-height:1.8}
+  .review-card{border:1px solid #ddd0b6;border-left:3px solid var(--brand);border-radius:4px;padding:13px 16px;margin-bottom:11px;background:linear-gradient(160deg,#fffdf8,#faf5e9)}
+  .review-card h4{font-size:13px;color:var(--brand);margin-bottom:6px}
+  .review-card p{font-size:12.5px;color:var(--ink-soft);line-height:1.8}
+  .review-card .btn{padding:6px 12px;font-size:12px;margin-top:9px}
+  .timer-bar{display:flex;align-items:center;gap:14px;background:
+      repeating-linear-gradient(91deg,rgba(0,0,0,.09) 0 1px,transparent 1px 8px),
+      linear-gradient(180deg,#3d2a1c,#2b1c12);
+    color:#f6ecd9;border:1px solid #24170e;border-radius:6px;padding:12px 18px;margin-bottom:18px;flex-wrap:wrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 12px rgba(40,26,14,.2)}
+  .timer-bar .clock{font-size:22px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+  .timer-bar .tip{font-size:12px;opacity:.75}
+  .timer-bar .bar{flex:1;min-width:160px;height:6px;background:rgba(255,255,255,.16);border-radius:4px;overflow:hidden}
+  .timer-bar .bar i{display:block;height:100%;background:linear-gradient(90deg,#a8842a,var(--gold));width:100%;transition:width .5s linear}
+  .qcard{border:1px solid #ddd0b6;border-radius:5px;padding:16px 18px;margin-bottom:14px;background:linear-gradient(180deg,#fffdf8,#faf5e9);box-shadow:0 2px 7px rgba(70,55,30,.08)}
+  .qcard.answered{border-color:#cfc2a6;background:linear-gradient(180deg,#faf6ec,#f4edde)}
+  .qcard .qhead{display:flex;align-items:flex-start;gap:11px;margin-bottom:11px;flex-wrap:wrap}
+  .qcard .qno{background:linear-gradient(180deg,var(--navy-2),var(--navy));color:var(--gold);border-radius:4px;padding:3px 9px;font-size:12px;font-weight:700;flex-shrink:0}
+  .qcard .qtext{font-size:14px;font-weight:600;line-height:1.8;flex:1;min-width:220px}
+  .qcard .linktag{font-size:11px;color:var(--ink-faint);white-space:nowrap}
+  .qcard .qopts{display:flex;flex-direction:column;gap:7px}
+  .qopt{border:1px solid #d8cab0;border-radius:4px;padding:9px 13px;font-size:13px;cursor:pointer;background:linear-gradient(180deg,#fffdf8,#faf5e9);text-align:left;font-family:inherit;color:var(--ink)}
+  .qopt:hover{border-color:var(--blue);box-shadow:0 2px 5px rgba(70,55,30,.08)}
+  .qopt.right{background:linear-gradient(180deg,#eef6f0,#e4f0e8);border-color:var(--field);color:var(--field);font-weight:600}
+  .qopt.wrong{background:linear-gradient(180deg,#fdf0ee,#f9e3e0);border-color:var(--brand);color:var(--brand)}
+  .qcard .qfb{font-size:12.5px;line-height:1.8;margin-top:10px;padding:10px 12px;border-radius:0 4px 4px 0;background:linear-gradient(160deg,#f4ecda,#eee3cc);border-left:3px solid var(--gold);color:var(--ink-soft);display:none}
+  .qcard .qfb.show{display:block}
+  .qcard .qfb .harm{color:var(--brand)}
+  .footer-note{text-align:center;font-size:11px;color:var(--ink-faint);padding:10px 0 0}
+
+  /* 右下角固定：明镜智能体助手入口（覆盖所有界面） */
+  .npc-fab{position:fixed;right:22px;bottom:22px;z-index:900;width:68px;height:68px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;text-decoration:none;
+    background:radial-gradient(circle at 34% 26%,#2d4e75 0%,#1a3352 50%,#0d1c2e 100%);
+    border:2px solid var(--gold);
+    box-shadow:0 7px 20px rgba(12,26,42,.38),0 0 0 4px rgba(201,162,39,.16),inset 0 2px 4px rgba(255,255,255,.2),inset 0 -5px 9px rgba(0,0,0,.32);
+    transition:transform .22s,box-shadow .22s;animation:npc-breathe 3.2s ease-in-out infinite}
+  @keyframes npc-breathe{0%,100%{box-shadow:0 7px 20px rgba(12,26,42,.38),0 0 0 4px rgba(201,162,39,.16),inset 0 2px 4px rgba(255,255,255,.2),inset 0 -5px 9px rgba(0,0,0,.32)}50%{box-shadow:0 8px 24px rgba(12,26,42,.45),0 0 0 8px rgba(201,162,39,.08),inset 0 2px 4px rgba(255,255,255,.2),inset 0 -5px 9px rgba(0,0,0,.32)}}
+  .npc-fab:hover{transform:translateY(-3px) scale(1.05)}
+  .npc-fab::before{content:'';position:absolute;inset:5px;border:1px dashed rgba(244,227,176,.45);border-radius:50%}
+  .npc-fab::after{content:'';position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#1a3352;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:translateX(-50%) rotate(45deg);z-index:-1}
+  .npc-fab .npc-name{font-family:"STKaiti","KaiTi","SimSun",serif;font-size:19px;font-weight:700;line-height:1.05;color:#f6e6b8;letter-spacing:2px;text-shadow:0 1px 2px rgba(0,0,0,.4);text-align:center}
+  .npc-fab .npc-tip{position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(6px);
+    background:linear-gradient(180deg,#223047,#162b45);color:#f6e6b8;border:1px solid var(--gold);border-radius:5px;
+    padding:7px 12px;font-size:12px;white-space:nowrap;letter-spacing:.5px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+    box-shadow:0 5px 14px rgba(12,26,42,.3)}
+  .npc-fab .npc-tip::after{content:'';position:absolute;right:-6px;top:50%;margin-top:-5px;border-left:6px solid var(--gold);border-top:5px solid transparent;border-bottom:5px solid transparent}
+  .npc-fab:hover .npc-tip,.npc-fab:focus-visible .npc-tip{opacity:1;transform:translateY(-50%) translateX(0)}
+  @media(max-width:620px){.npc-fab{right:14px;bottom:14px;width:58px;height:58px}.npc-fab .npc-name{font-size:16px}}
+  @media(prefers-reduced-motion:reduce){.npc-fab{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gvMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fbfdff"/><stop offset="32%" stop-color="#98a5b3"/><stop offset="58%" stop-color="#e9eff5"/><stop offset="100%" stop-color="#687584"/></linearGradient>
+  <linearGradient id="gvWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#95653e"/><stop offset="48%" stop-color="#5c3a22"/><stop offset="100%" stop-color="#392315"/></linearGradient>
+</defs></svg>
+<div class="deck">
+  <div class="topbar">
+    <h1><svg class="gavel" viewBox="0 0 52 52" aria-hidden="true"><g transform="rotate(-40 26 26)"><rect x="9" y="12" width="34" height="15" rx="2.5" fill="url(#gvWood)" stroke="#2c1a0e" stroke-width="1"/><rect x="9" y="12" width="5" height="15" rx="1.5" fill="url(#gvMetal)" stroke="#5d6875" stroke-width=".5"/><rect x="38" y="12" width="5" height="15" rx="1.5" fill="url(#gvMetal)" stroke="#5d6875" stroke-width=".5"/><rect x="15.5" y="13.8" width="21" height="2" rx="1" fill="#fff" opacity=".18"/><rect x="23" y="26" width="6" height="20" rx="3" fill="url(#gvWood)" stroke="#2c1a0e" stroke-width="1"/><rect x="23" y="41" width="6" height="5" rx="2" fill="url(#gvMetal)" stroke="#5d6875" stroke-width=".5"/></g></svg>案件审查庭 · 侵权责任归责原则</h1>
+    <div class="sub">四宗案卷 · 阅卷 → 事实核查 → 法条检索 → 制作判决</div>
+  </div>
+  <div class="progress" id="progress">
+    <div class="pstep" data-step="1"><span class="dot">1</span><span class="lbl">阅卷</span></div>
+    <div class="pstep" data-step="2"><span class="dot">2</span><span class="lbl">事实核查</span></div>
+    <div class="pstep" data-step="3"><span class="dot">3</span><span class="lbl">法条检索</span></div>
+    <div class="pstep" data-step="4"><span class="dot">4</span><span class="lbl">制作判决</span></div>
+    <div class="pstep" data-step="5"><span class="dot">5</span><span class="lbl">结案归档</span></div>
+    <div class="pstep award" data-step="6"><span class="dot">🏆</span><span class="lbl">最佳法官</span></div>
+  </div>
+
+  <section class="screen active" id="s-home">
+    <div class="cover">
+      <div class="kicker">CASE REVIEW · TORT LIABILITY · 4 FILES</div>
+      <h2>案件审查庭</h2>
+      <div class="subtitle">四宗悬案卷宗已呈上，请审查员就位！</div>
+      <div class="brief">欢迎履新，审查员。你的案头现已摆上四份沉甸甸的卷宗，它们共享着同一套“侵权责任”的底层逻辑。请遵循真实审判流程，抽丝剥茧：<b>阅卷 → 事实核查 → 法条检索 → 制作判决</b>。<br><br>前三个案卷，你可以作为试炼，任选其一开启调查；但请注意，只有将前三案全部审结，终极挑战——第四宗“限时混合辨析庭”的大门才会为你敞开。法槌已备好，真相等你揭晓。</div>
+    </div>
+    <div class="docket-hint">📂 <b>案卷目录已开放</b>　前三宗案件均可直接点开审查；每宗案卷上方标注你的历史最高得分。</div>
+    <div class="level-grid" id="level-grid"></div>
+    <div class="btnrow" style="margin-top:16px">
+      <button class="btn ghost" onclick="renderFinal()">查看总复盘与通关标准 →</button>
+      <button class="btn ghost" onclick="resetAll()">清空全部进度 ↺</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-case"><div class="panel">
+    <div class="panel-head"><span class="idx">阅卷 · 案卷</span><h2 id="case-title">案情材料</h2><span class="hint" id="case-type"></span></div>
+    <div class="panel-body">
+      <div class="dossier"><div class="stamp">卷宗<br>启封</div><div class="stamp blue">待<br>核查</div><div class="meta" id="case-meta"></div>
+        <p id="case-text"></p>
+        <div class="q"><div class="qlabel">审 查 任 务</div><p id="case-q"></p></div>
+      </div>
+      <div class="aim" style="margin-top:18px"><b>审查提示：</b>卷宗中的每一句都可能成为定案依据。下一步你要自行判断哪些材料可以进入事实认定，系统不会预先标注。</div>
+      <div class="btnrow"><button class="btn ghost" onclick="go('s-home',0)">← 返回案卷目录</button><button class="btn primary" onclick="go('s-facts',2)">进入事实核查 →</button></div>
+    </div>
+  </div></section>
+
+  <section class="screen" id="s-facts"><div class="panel">
+    <div class="panel-head"><span class="idx">事实核查</span><h2>从卷宗中提取定案依据</h2><span class="hint" id="facts-hint"></span></div>
+    <div class="panel-body">
+      <div class="lead">下列材料摘自卷宗或当事人的陈述。请把<b>可以作为定案依据的内容</b>移入"核查确认区"。拿不准时，可随时回卷宗对照原文。</div>
+      <div class="stage-grid">
+        <div><div class="zone-title"><span>📋 待核查材料</span><span class="count" id="fact-count"></span></div><div class="pool" id="fact-pool"></div></div>
+        <div><div class="zone-title"><span>⚖️ 核查确认区</span><span class="count" id="fact-selected"></span></div><div class="dropzone" id="fact-drop"></div></div>
+      </div>
+      <div class="warnbox" id="fact-status" style="margin-top:16px"></div>
+      <div class="btnrow"><button class="btn ghost" onclick="go('s-case',1)">← 返回卷宗</button><button class="btn ghost" onclick="go('s-case',1);highlightNeeded()">🔍 查看卷宗原文 ↗</button><button class="btn primary" onclick="submitFacts()">完成事实核查 →</button></div>
+    </div>
+  </div></section>
+
+  <section class="screen" id="s-laws"><div class="panel">
+    <div class="panel-head"><span class="idx">法条检索</span><h2>检索适用条款</h2><span class="hint" id="laws-hint"></span></div>
+    <div class="panel-body">
+      <div class="lead" id="laws-lead"></div>
+      <div class="zone-title"><span>📚 检索到的法律条文</span></div>
+      <div class="lawpool" id="law-pool"></div>
+      <div class="slots" id="law-slots"></div>
+      <div class="warnbox" id="law-status" style="margin-top:16px"></div>
+      <div class="btnrow"><button class="btn ghost" onclick="go('s-facts',2)">← 上一步</button><button class="btn primary" onclick="submitLaws()">完成法条检索 →</button></div>
+    </div>
+  </div></section>
+
+  <section class="screen" id="s-verdict"><div class="panel">
+    <div class="panel-head"><span class="idx">制作判决</span><h2>撰写判决理由</h2><span class="hint">事实认定 → 法律依据 → 判决结论</span></div>
+    <div class="panel-body">
+      <div class="lead">请为两项审查任务分别组合判决理由。提交后系统会逐层核对；任一层不成立，都不能结案。</div>
+      <div class="case-stats" id="verdict-stats"></div>
+      <div id="verdict-area"></div>
+      <div class="btnrow"><button class="btn ghost" onclick="go('s-laws',3)">← 上一步</button><button class="btn green" id="btn-verdict" onclick="submitVerdict()" disabled>结案归档 →</button></div>
+    </div>
+  </div></section>
+
+  <section class="screen" id="s-level-result">
+    <div class="score-hero" id="lv-hero"><div class="big" id="lv-score"></div><div><div class="verdict-tag" id="lv-tag"></div><div class="desc" id="lv-desc"></div></div></div>
+    <div class="panel" style="margin-top:18px"><div class="panel-head"><span class="idx">结案报告</span><h2>本案审查链条诊断</h2></div><div class="panel-body" style="padding:0 18px 14px">
+      <table class="rubric"><thead><tr><th style="width:110px">环节</th><th style="width:70px">得分</th><th>诊断</th></tr></thead><tbody id="lv-rubric"></tbody></table>
+    </div></div>
+    <div class="panel"><div class="panel-head"><span class="idx">要点</span><h2>本案审查要点</h2></div><div class="panel-body"><div class="confuse-grid" id="lv-confuse"></div></div></div>
+    <div class="panel"><div class="panel-head"><span class="idx">复核</span><h2>变式复核</h2></div><div class="panel-body" id="lv-variant"></div></div>
+    <div class="btnrow"><button class="btn ghost" onclick="go('s-verdict',4)">← 返回判决</button><button class="btn ghost" onclick="openLevel(curKey)">重新审查 ↺</button><button class="btn primary" id="lv-next" onclick="nextLevel()">返回案卷目录 →</button></div>
+  </section>
+
+  <section class="screen" id="s-l4"><div class="panel">
+    <div class="panel-head"><span class="idx">第四宗 · 限时速判</span><h2>混合辨析庭</h2><span class="hint">6 题 · 正确率 ≥ 5/6 且第 1、3、5 题全对</span></div>
+    <div class="panel-body">
+      <div class="lead">不再给出完整卷宗。每题只问一个判断，但都对应前三宗案卷的核心易混点。请先定性归责原则，再定责任主体与顺位。</div>
+      <div class="timer-bar"><span>⏱ 剩余时间</span><span class="clock" id="clock">02:00</span><div class="bar"><i id="timer-bar-fill"></i></div><span class="tip">时间到自动锁定未答题目</span></div>
+      <div id="l4-questions"></div>
+      <div class="btnrow"><button class="btn ghost" onclick="go('s-home',0)">← 返回案卷目录</button><button class="btn green" onclick="settleL4()">提交速判 · 查看结果 →</button></div>
+    </div>
+  </div></section>
+
+  <section class="screen" id="s-l4-result">
+    <div class="score-hero" id="l4-hero"><div class="big" id="l4-score"></div><div><div class="verdict-tag" id="l4-tag"></div><div class="desc" id="l4-desc"></div></div></div>
+    <div class="panel" style="margin-top:18px"><div class="panel-head"><span class="idx">错题复习</span><h2>回到对应案卷的审查要点</h2></div><div class="panel-body" id="l4-review"></div></div>
+    <div class="btnrow"><button class="btn primary" onclick="renderFinal()">查看总复盘 →</button><button class="btn ghost" onclick="startL4(true)">重新速判 ↺</button></div>
+  </section>
+
+  <section class="screen" id="s-final">
+    <div class="score-hero"><div class="big" id="final-score"></div><div><div class="verdict-tag">四宗案卷 · 总复盘</div><div class="desc" id="final-desc"></div></div></div>
+    <div class="award-panel" id="award-panel"><div class="award-medal">🏆</div><div class="award-body"><div class="kicker">SUPREME REVIEWER · HONORARY CERTIFICATE</div><h3>最佳法官奖</h3><p>四宗案卷全部归档。你完成了从单点判案到混合迁移的全部审查——责任主体、顺位与范围层层分明，法槌为你落定。特授予“最佳法官”称号。</p></div><div class="award-seal">荣誉<br>核准</div></div>
+    <div class="panel" style="margin-top:18px"><div class="panel-head"><span class="idx">总览</span><h2>四宗案卷审查情况</h2></div><div class="panel-body" style="padding:0 18px 14px">
+      <table class="rubric"><thead><tr><th>案卷</th><th>案件类型</th><th style="width:80px">最高分</th><th style="width:110px">状态</th><th>核心锁定</th></tr></thead><tbody id="final-table"></tbody></table>
+    </div></div>
+    <div class="panel"><div class="panel-head"><span class="idx">易混点清单</span><h2>四宗案卷共同锁定的审查要点</h2></div><div class="panel-body" style="padding:0 18px 14px">
+      <table class="rubric"><thead><tr><th style="width:130px">要点</th><th style="width:200px">常见误判</th><th>法律修正</th><th style="width:110px">对应案卷</th></tr></thead><tbody id="final-traps"></tbody></table>
+    </div></div>
+    <div class="btnrow"><button class="btn ghost" onclick="go('s-home',0)">← 返回案卷目录</button></div>
+  </section>
+
+  <div class="footer-note">案件审查庭 · 侵权责任归责原则　|　离线可用 · 审查记录自动保存在本机</div>
+</div>
+
+<div id="toast"></div>
+<div class="modal-mask" id="modal-mask"><div class="modal">
+  <div class="mhead" id="modal-head"></div><div class="mbody" id="modal-body"></div>
+  <div class="mfoot" id="modal-foot"></div>
+</div></div>
+<div class="cheer-mask" id="cheer-mask"><div class="cheer" id="cheer-box"></div></div>
+
+<button class="npc-fab" id="npc-fab" type="button" title="你的智能体助手" aria-label="明镜 · 你的智能体助手" onclick="openMingjing()"><span class="npc-name">明镜</span><span class="npc-tip">你的智能体助手</span></button>
+
+<!-- Coze Chat SDK：内嵌明镜智能体（加载脚本，点击时才初始化，避免鉴权弹窗干扰答题） -->
+<script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.19/libs/cn/index.js"></script>
+<script>
+/* 明镜智能体：点击时初始化 Coze WebChatClient；失败则回退商店链接 */
+let mingjingClient=null;
+const NPC_FALLBACK='https://www.coze.cn/store/agent/7714677409479917609?bot_id=true';
+const NPC_TOKEN='pat_S4k451ajPehOS2EzNahRqvtWFMDtO4Gfbxa2vznt8jAm22hlsRXEgOrvIZA64Ms6';
+function openMingjing(){
+  /* 优先：SDK 内嵌聊天窗。同步初始化，避免异步回调被弹窗拦截 */
+  if(!mingjingClient && window.CozeWebSDK && window.CozeWebSDK.WebChatClient){
+    try{
+      mingjingClient=new CozeWebSDK.WebChatClient({
+        config:{type:'bot',bot_id:'7714677409479917609',isIframe:false},
+        componentProps:{title:'明镜',lang:'zh-CN',layout:'pc'},
+        auth:{type:'token',token:NPC_TOKEN,onRefreshToken:function(){return NPC_TOKEN}},
+        ui:{base:{zIndex:1200}}
+      });
+      /* 隐藏 SDK 自带悬浮球，仅保留自定义“明镜”徽章 */
+      const st=document.createElement('style');
+      st.textContent='#coze-chat-sdk [class*="float"],#coze-chat-sdk [class*="bubble"],coze-chat-app [class*="float"],coze-chat-app [class*="bubble"]{display:none!important}';
+      document.head.appendChild(st);
+    }catch(e){console.warn('[明镜] SDK 初始化失败',e);mingjingClient=null}
+  }
+  if(mingjingClient && typeof mingjingClient.open==='function'){
+    try{mingjingClient.open();return}catch(e){console.warn('[明镜] 打开聊天窗失败',e)}
+  }
+  window.open(NPC_FALLBACK,'_blank','noopener,noreferrer');
+}
+</script>
+<script>
+/* ==================== 案卷数据 ==================== */
+const LEVELS={
+ l1:{
+  key:'l1',no:'01',title:'狗绳脱手之后',type:'饲养动物致害',caseno:'案卷 JR-2026-01',
+  principle:'无过错责任',layer:'饲养人对外责任 / 第三人追偿',
+  tags:['无过错责任','第三人过错'],
+  brief:'审查饲养动物致害的无过错责任属性，以及第三人过错是否免除饲养人对外责任。',
+  meta:'案由：饲养动物损害责任纠纷　|　审查员：你　|　案号：JR-2026-01',
+  dossier:'某日傍晚，<span class="src" data-id="f1">李某牵着自己饲养的金毛犬在小区步道散步，犬只已办理登记</span>，平日性情温顺。行至儿童游乐区附近时，<span class="src" data-id="f2">王某（12岁）突然从侧方跑出，向金毛犬扔出一根树枝并大声喊叫，意图“逗狗”</span>。<span class="src" data-id="f3">金毛犬受惊猛甩头部，李某手中牵引绳脱手</span>，犬只冲向<span class="src" data-id="f5">正在旁边长椅上休息的赵某</span>，<span class="src" data-id="f4">赵某躲闪不及摔倒，右臂骨折，住院治疗</span>。<span class="src" data-id="x1">李某辩称：“狗是被王某逗惊的，我自己没有过错，绳子脱手是意外，赵某应当去找王某赔偿，我没有责任。”</span><span class="src" data-id="x2">赵某要求李某赔偿医疗费、护理费及误工损失。</span>',
+  question:'赵某要求李某赔偿的诉求是否应予支持？李某“自己没有过错、应由王某赔偿”的主张是否成立？请分别说明理由。',
+  factMust:['f2','f3'],
+  facts:[
+   {id:'f1',text:'李某饲养金毛犬，已办理登记',type:'fact',fb:'饲养关系成立，是确定责任主体的前提。',know:'饲养动物致害的责任主体是饲养人或管理人，登记是认定饲养关系的直接证据。',harm:'若漏掉饲养关系，李某就能以“我只是临时牵着”脱身，赵某的医疗费将失去主张对象。',src:'f1'},
+   {id:'f2',text:'王某（12岁）从侧方跑出，向犬扔树枝并大声喊叫，意图“逗狗”',type:'fact',fb:'第三人实施了引起损害的行为，与损害之间存在因果链。',know:'第三人过错是独立的行为事实，它决定后续追偿关系，但不决定饲养人是否对外担责。',harm:'若漏掉王某挑逗，案件会被误判为单纯的动物自发致害，王某将完全脱离责任链条。',src:'f2'},
+   {id:'f3',text:'犬只受惊猛甩头部，李某手中牵引绳脱手，犬只冲向赵某',type:'fact',fb:'动物动作与损害之间的连接环节，因果关系不能断裂。',know:'无过错责任仍要求“动物行为 — 损害”之间有因果关系，这一环是归责的事实基础。',harm:'若漏掉这一环，就无法说明赵某的骨折是犬只造成的，整个索赔会被驳回。',src:'f3'},
+   {id:'f4',text:'赵某躲闪不及摔倒，右臂骨折，住院治疗',type:'fact',fb:'损害事实，是侵权责任成立的前提。',know:'侵权责任以损害事实为前提。右臂骨折、住院治疗属于可赔偿的人身损害。',harm:'若未认定损害后果，赵某的医疗费、护理费、误工损失就都没有计算基础。',src:'f4'},
+   {id:'f5',text:'赵某当时正在旁边长椅上休息',type:'fact',fb:'受害人当时状态，需进一步评价是否构成过错。',know:'“在长椅上休息”本身是中性的生活状态，不能直接推出受害人有过错。',harm:'若把“休息”误当成过错，赵某会因“没有及时躲开”被扣分，本应全额获赔的医疗费被削减。',src:'f5'},
+   {id:'f6',text:'王某12岁',type:'eval',fb:'本关审查的是李某对赵某的对外责任，王某年龄不属于本关的定案依据。',know:'王某12岁虽是客观事实，但它决定的是监护人责任这一层，属于追偿阶段才需要展开的问题。本关锁定的是饲养人无过错责任，年龄信息不改变李某对外责任是否成立。',harm:'若把“王某只有12岁”当作否定李某责任的依据，等于把追偿层的主体问题提前混进对外责任层——赵某的医疗费将因“加害人是小孩”而落空。',src:'f2'},
+   {id:'x1',text:'李某：“平日性情温顺”“绳子脱手是意外”',type:'eval',fb:'这是李某的辩解，不是定案依据。',know:'无过错责任中，饲养人有无过错不影响责任成立；“性情温顺”“意外”与责任成立无关。',harm:'若采信这一辩解，李某只要一句“意外”就能脱身，赵某右臂骨折的手术费与三个月护理费将无人支付。',src:'x1'},
+   {id:'x2',text:'李某：“我没有责任”',type:'eval',fb:'这是待审查的结论主张，不是事实本身。',know:'“没有责任”是法律评价，必须由事实和法条推出，不能预先当作事实使用。',harm:'若把结论当事实，赵某连起诉的抓手都没有——被侵权人的主张会被直接驳回。',src:'x2'}
+  ],
+  cards:[
+   {id:'A',no:'民法典第1245条',txt:'饲养的动物造成他人损害的，动物饲养人或者管理人应当承担侵权责任；但是，能够证明损害是因被侵权人故意或者重大过失造成的，可以不承担或者减轻责任。',know:'本条确立饲养动物致害的<b>无过错责任</b>：责任成立不以饲养人有过错为前提。免责或减责只来自受害人故意或重大过失，与饲养人“意外”无关。',impact:''},
+   {id:'B',no:'民法典第1250条',txt:'因第三人的过错致使动物造成他人损害的，被侵权人可以向动物饲养人或者管理人请求赔偿，也可以向第三人请求赔偿。动物饲养人或者管理人赔偿后，有权向第三人追偿。',know:'本条赋予被侵权人<b>选择请求权</b>，并规定饲养人赔偿后的<b>追偿权</b>。第三人过错不消灭饲养人对外责任，只改变最终责任归属。',impact:''},
+   {id:'C',no:'民法典第1165条第1款',txt:'行为人因过错侵害他人民事权益造成损害的，应当承担侵权责任。',know:'',impact:'若适用过错责任，李某只要证明“绳子脱手是意外”即可免责。赵某拿不到医疗费，骨折愈合期的康复训练也会中断。'},
+   {id:'D',no:'民法典第1173条',txt:'被侵权人对同一损害的发生或者扩大有过错的，可以减轻侵权人的责任。',know:'',impact:'若把“可以减轻”当成“免除”，赵某只能拿到部分赔偿，甚至因“躲闪不及”被倒扣责任，实际到手金额可能不足以覆盖手术费。'},
+   {id:'E',no:'民法典第1174条',txt:'损害是因受害人故意造成的，行为人不承担责任。',know:'',impact:'若认定赵某“故意”，他不仅一分钱赔不到，还可能背上“碰瓷”的指控——一个在长椅上休息的人，被法律评价为自伤。'}
+  ],
+  slots:[{id:'principle',name:'① 归责依据'},{id:'layer',name:'② 责任层次依据'}],
+  rules:{principle:'A',layer:'B'},
+  wrong:{
+   C:{head:'归责依据错配',where:'你检索了一般过错责任条款。但本案是饲养动物致害，法律特别规定了无过错责任——不论饲养人有无过错，责任均成立。',harm:'后果：李某只要一句“意外”就免责，赵某的手术费与护理费无人承担。',fix:'principle'},
+   D:{head:'把减轻当免责',where:'第1173条的效果是“可以减轻”，不是“免除”。本案赵某在长椅上休息、躲闪不及，是否达到过错程度尚无充分依据。',harm:'后果：赵某的赔偿被凭空削减，骨折康复费用出现缺口。',fix:'principle'},
+   E:{head:'受害人故意认定错误',where:'第1174条要求受害人“故意”造成损害。材料中没有任何证据表明赵某积极追求或放任自己受伤。',harm:'后果：赵某不仅得不到赔偿，还可能被反指自伤。',fix:'principle'},
+   A:{head:'条款位置不对',where:'第1245条解决的是饲养人责任是否成立，应放入①号归责依据槽。',harm:'后果：归责依据缺位，判决无法说明为什么李某要承担责任。',fix:'principle'},
+   B:{head:'条款位置不对',where:'第1250条解决的是“可以向谁请求赔偿”与追偿，应放入②号责任层次槽。',harm:'后果：法院分不清李某对赵某的责任与向王某的追偿关系。',fix:'layer'}
+  },
+  submitHints:{
+   principle:'你只处理了第三人层次，但尚未确定本案的归责依据。请先回答：饲养人承担责任是否以过错为前提？',
+   layer:'你确定了归责依据，但尚未处理第三人王某这一层。请检索规定被侵权人选择请求权与饲养人追偿权的条款。'
+  },
+  confuse:[
+   ['无过错责任 ≠ 无责任','责任成立不问过错；“无过错”不是免责事由。饲养人不能以“尽到管理义务、绳子脱手是意外”否定责任成立。'],
+   ['第三人过错 ≠ 免除对外责任','第1250条赋予被侵权人选择请求权；饲养人对外承担责任后，有权向有过错的第三人追偿。'],
+   ['减轻责任 ≠ 免除责任','第1173条效果为“可以减轻”。把“躲闪不及”直接推向“李某不承担责任”，混淆了量责事由与免责事由。']
+  ],
+  verdicts:[
+   {title:'审查任务一：赵某要求李某赔偿的诉求是否应予支持？',
+    fact:[{id:'a',text:'李某饲养的犬只造成赵某人身损害；王某挑逗引发犬只受惊，但饲养关系与致害的因果链并未中断'},{id:'b',text:'李某没有过错，绳子脱手是意外，不构成侵权'},{id:'c',text:'王某是真正侵权人，应由王某承担全部责任'}],
+    law:[{id:'a',text:'饲养动物致害适用无过错责任（第1245条）；第三人过错（第1250条）不当然免除饲养人对外责任'},{id:'b',text:'行为人因过错侵害他人民事权益造成损害的，承担过错责任（第1165条）'},{id:'c',text:'损害因第三人造成，第三人承担责任，饲养人免责（第1250条）'}],
+    conclusion:[{id:'a',text:'赵某的诉求应予支持；李某不能以“自己无过错”或“损害由王某造成”为由拒绝承担侵权责任'},{id:'b',text:'赵某的诉求不予支持'},{id:'c',text:'应由王某赔偿，李某不承担任何责任'}],
+    why:{fact:'事实认定应写客观发生的因果链，而不是李某的辩解。王某挑逗是介入因素，但没有切断“饲养动物—损害”的连接。',law:'法律依据要同时覆盖归责原则和第三人层次，缺一层就是“理由不全”。',conclusion:'结论要回答设问本身：诉求是否支持，以及理由。'},
+    harm:{fact:'若用辩解代替事实，赵某的索赔在事实层面就被否定。',law:'若用过错责任，李某免责，赵某的医疗费无着落。',conclusion:'若判诉求不予支持，赵某右臂骨折的手术费、三个月护理费全部自付，家庭现金流断裂。'},
+    harmOpt:{law:{b:'若用第1165条过错责任，李某可主张“无过错即免责”，赵某的医疗费无着落。',c:'若把第1250条读成“饲养人免责”，赵某向李某的赔偿请求被驳回；虽然可向王某追偿，但王某12岁，执行往往落空。'}}
+   },
+   {title:'审查任务二：李某“自己没有过错、应由王某赔偿”的主张是否成立？',
+    fact:[{id:'a',text:'李某以“绳子脱手是意外、自己没有过错”为由主张免责；王某实施挑逗行为'},{id:'b',text:'李某已尽到管理义务，没有任何过错，不应担责'},{id:'c',text:'王某是损害的唯一原因，李某与损害无因果关系'}],
+    law:[{id:'a',text:'无过错责任不以行为人有过错为责任成立要件；第三人过错产生的是追偿关系，不是对外责任的转移'},{id:'b',text:'损害是因受害人故意造成的，行为人不承担责任（第1174条）'},{id:'c',text:'行为人没有过错即不承担侵权责任（第1165条）'}],
+    conclusion:[{id:'a',text:'该主张不成立；王某的过错影响李某承担责任后的追偿关系，不影响李某对赵某的责任成立'},{id:'b',text:'该主张成立；李某无过错即免责'},{id:'c',text:'该主张部分成立；实际责任人为王某'}],
+    why:{fact:'要认定的是“李某主张了什么”，而不是直接采纳该主张。',law:'无过错责任的成立不需要过错要件，第三人过错只进入追偿层。',conclusion:'“最终由谁承担”与“被侵权人可直接向谁主张”是两个层次。'},
+    harm:{fact:'若采纳主张为事实，判决会失去中立立场。',law:'若以过错为要件，李某再次免责。',conclusion:'若认定王某是“实际责任人”，赵某要向12岁的王某索赔，赔偿很可能无法执行到位。'},
+    harmOpt:{law:{b:'若把赵某“躲闪不及”当成受害人故意，李某直接免责，赵某的骨折治疗费全部自付。',c:'若认为“没有过错就不担责”，李某免责，赵某的医疗费无着落——这正是无过错责任要纠正的直觉。'}}
+   }
+  ],
+  vfeedback:'王某的过错产生的是<b>追偿关系</b>，不是<b>对外责任的转移</b>。李某对赵某的责任基于饲养关系和无过错责任成立；赔偿后可就王某的过错向其追偿。',
+  variant:{q:'张某饲养的宠物犬被路人刘某投掷石子激怒，挣脱牵引绳咬伤摊主周某。周某要求张某赔偿，张某称“狗是刘某激怒的，与我无关”。判断张某的主张是否成立。',
+   opts:[{t:'成立，第三人过错免责',ok:false},{t:'不成立，无过错责任＋第三人过错不免除对外责任',ok:true},{t:'不成立，但只能向刘某索赔',ok:false}],
+   fb:'宠物犬致害适用无过错责任；刘某投石子属第三人过错，不当然免除张某对周某的对外责任。张某赔偿后可依法向刘某追偿。',
+   fbBad:'第三人过错不是饲养人的当然免责事由。张某对周某的责任基于饲养关系与无过错责任成立，赔偿后可向刘某追偿。'}
+ },
+ l2:{
+  key:'l2',no:'02',title:'校园里的“外来闯入者”',type:'教育机构责任 + 第三人侵权',caseno:'案卷 JR-2026-02',
+  principle:'过错责任（限制民事行为能力人）',layer:'第三人第一顺位 + 学校相应补充责任',
+  tags:['补充责任','过错推定 vs 过错责任'],
+  brief:'审查教育机构责任因学生行为能力而不同，以及第三人侵权时学校承担的是相应补充责任。',
+  meta:'案由：教育机构责任纠纷　|　审查员：你　|　案号：JR-2026-02',
+  dossier:'某中学<span class="src" data-id="f5">下午课外活动时间</span>，<span class="src" data-id="f1">初二学生小周（13岁，限制民事行为能力人）</span>在学校操场边被<span class="src" data-id="f2">翻墙进入校园的校外人员刘某</span>打伤。<span class="src" data-id="f3">学校保安当时不在门岗，监控存在盲区</span>。<span class="src" data-id="x2">小周家长要求刘某赔偿，同时主张学校“管理失职，应当与刘某连带赔偿全部损失”。</span><span class="src" data-id="x1">学校辩称侵权人是刘某，学校只应承担“次要责任”。</span>',
+  question:'小周家长要求学校与刘某承担连带责任的主张是否成立？学校应承担何种性质的责任？分别说明理由。',
+  factMust:['f1','f2'],
+  facts:[
+   {id:'f1',text:'小周13岁，初二学生，限制民事行为能力人',type:'fact',fb:'年龄决定学校责任适用过错责任还是过错推定，是本案第一个判断入口。',know:'行为能力状态直接决定归责原则：不满8周岁为无民事行为能力人，学校过错推定；8周岁以上为限制民事行为能力人，学校过错责任。',harm:'若漏掉“13岁”，就会错用第1199条的过错推定，把本应由家长举证的过错变成学校自证无罪。',src:'f1'},
+   {id:'f2',text:'刘某系校外人员，翻墙进入校园',type:'fact',fb:'第三人是侵权的直接实施者，属第一顺位责任人。',know:'教育机构以外的第三人侵权时，第三人承担第一顺位责任，学校只在未尽管理职责时承担补充责任。',harm:'若漏掉“校外第三人”，案件会被当成校内学生互殴，责任顺位完全错乱。',src:'f2'},
+   {id:'f3',text:'学校保安不在门岗，监控存在盲区',type:'fact',fb:'学校未尽教育、管理职责的事实依据。',know:'补充责任以学校“未尽管理职责”为要件，保安脱岗、监控盲区正是这一要件的证据。',harm:'若漏掉这两项，学校就缺少被追责的事实基础，小周的后续治疗费可能无人承担。',src:'f3'},
+   {id:'f4',text:'小周被刘某打伤，造成人身损害',type:'fact',fb:'损害事实，责任成立的前提。',know:'人身损害是教育机构责任成立的前提条件。',harm:'若不认定损害，家长的所有赔偿主张都失去基础。',src:'f2'},
+   {id:'f5',text:'事发时为课外活动时间',type:'fact',fb:'学校管理职责仍在持续期间。',know:'课外活动期间仍属“学习、生活期间”，学校的管理职责并未中断。',harm:'若认为课外时间学校无责，小周在校期间的任何伤害都将被排除在保护之外。',src:'f5'},
+   {id:'x1',text:'学校：“侵权人是刘某，学校只应承担次要责任”',type:'eval',fb:'这是学校的责任主张，不是定案依据。',know:'“次要责任”不是法定责任形态；法律规定的是“相应的补充责任”。',harm:'若采信学校自定的“次要责任”，小周的治疗与心理疏导费用将主要压在可能无力赔偿的刘某身上。',src:'x1'},
+   {id:'x2',text:'家长：“学校应与刘某连带赔偿全部损失”',type:'eval',fb:'这是待审查的结论主张，不是事实本身。',know:'连带责任需法律明确规定或当事人约定，不能由受害人单方主张产生。',harm:'若判连带，学校要为陌生人的翻墙行为全额买单，挤占的是全校学生的教育经费。',src:'x2'}
+  ],
+  cards:[
+   {id:'A',no:'民法典第1200条',txt:'限制民事行为能力人在学校或者其他教育机构学习、生活期间受到人身损害，学校或者其他教育机构未尽到教育、管理职责的，应当承担侵权责任。',know:'本条确立限制民事行为能力人受损害时学校的<b>过错责任</b>：由受害人一方证明学校未尽职责，而不是学校自证清白。',impact:''},
+   {id:'B',no:'民法典第1201条',txt:'无民事行为能力人或者限制民事行为能力人在学校或者其他教育机构学习、生活期间，受到学校或者其他教育机构以外的第三人人身损害的，由第三人承担侵权责任；学校或者其他教育机构未尽到管理职责的，承担相应的补充责任。学校或者其他教育机构承担补充责任后，可以向第三人追偿。',know:'本条规定第三人<b>第一顺位</b>＋学校<b>相应补充责任</b>，以及学校赔偿后的追偿权。补充责任既非连带，也非按份。',impact:''},
+   {id:'C',no:'民法典第1199条',txt:'无民事行为能力人在学校或者其他教育机构学习、生活期间受到人身损害，学校或者其他教育机构应当承担侵权责任；但是，能够证明尽到教育、管理职责的，不承担侵权责任。',know:'',impact:'对13岁学生适用过错推定，学校必须自证清白；一旦举证失败，就要为管理盲区承担本不该由它单独承担的责任。'},
+   {id:'D',no:'民法典第1168条',txt:'二人以上共同实施侵权行为，造成他人损害的，应当承担连带责任。',know:'',impact:'连带责任会让学校在刘某分文未赔时先行全额赔付，最终可能因追偿不能而由全体纳税人买单。'},
+   {id:'E',no:'民法典第1172条',txt:'二人以上分别实施侵权行为造成同一损害，能够确定责任大小的，各自承担相应的责任；难以确定责任大小的，平均承担责任。',know:'',impact:'按份责任把第三人和学校放在同一顺位平摊，弱化了刘某作为直接侵害人的责任，小周申请执行时难度反而增大。'}
+  ],
+  slots:[{id:'principle',name:'① 学校责任依据'},{id:'layer',name:'② 责任层次依据'}],
+  rules:{principle:'A',layer:'B'},
+  wrong:{
+   C:{head:'行为能力错配',where:'小周13岁，是限制民事行为能力人，不适用第1199条的过错推定。学校责任需以“未尽教育、管理职责”为前提，由受害人一方举证。',harm:'后果：举证责任倒置，学校被要求自证清白，判决基础错误。',fix:'principle'},
+   D:{head:'责任形态错配',where:'第1201条明确规定的是“相应的补充责任”，不是连带责任。连带责任需要法律明确规定或当事人约定。',harm:'后果：学校在刘某无力赔偿时先行全额赔付，教育经费被挤占。',fix:'layer'},
+   E:{head:'责任形态错配',where:'第1172条解决分别侵权下的按份责任，本案是第三人与学校之间的责任顺位问题，应适用第1201条。',harm:'后果：直接侵害人刘某的责任被稀释，小周的执行难度增大。',fix:'layer'},
+   A:{head:'条款位置不对',where:'第1200条确定学校责任成立条件，应放入①号槽。',harm:'后果：学校责任的过错前提缺失。',fix:'principle'},
+   B:{head:'条款位置不对',where:'第1201条规定第三人顺位与学校补充责任，应放入②号槽。',harm:'后果：责任顺位不明。',fix:'layer'}
+  },
+  submitHints:{
+   principle:'你只处理了第三人与学校的顺位，尚未确定学校责任的成立条件。请先回答：13岁学生受损害，学校承担的是过错责任还是过错推定？',
+   layer:'你确定了学校责任的过错前提，但尚未处理第三人刘某这一层。请检索规定第三人第一顺位与学校补充责任的条款。'
+  },
+  confuse:[
+   ['补充责任 ≠ 连带责任','第三人是第一顺位直接责任人；学校仅在强制执行第三人财产后仍不能履行的范围内，承担与其过错相应的补充责任。'],
+   ['过错推定 ≠ 过错责任','不满8周岁→第1199条过错推定；限制民事行为能力人→第1200条过错责任，需受害人一方证明学校未尽职责。'],
+   ['“有过错” ≠ “连带赔偿”','“有过错”解决学校责任是否成立；“补充责任”解决在什么顺位、以什么范围承担。']
+  ],
+  verdicts:[
+   {title:'审查任务一：家长要求学校与刘某承担连带责任的主张是否成立？',
+    fact:[{id:'a',text:'刘某作为校外第三人翻墙入校实施侵权；学校保安脱岗、监控盲区，存在管理过错'},{id:'b',text:'学校管理失职，应与刘某共同承担全部责任'},{id:'c',text:'学校与刘某共同实施侵权行为'}],
+    law:[{id:'a',text:'第1201条规定第三人承担侵权责任、学校承担相应补充责任；连带责任需法律明确规定或约定'},{id:'b',text:'第1168条共同侵权，二人以上共同实施侵权行为应承担连带责任'},{id:'c',text:'第1199条学校过错推定，应自证清白'}],
+    conclusion:[{id:'a',text:'该主张不成立；刘某是第一顺位直接责任人，学校即使有管理过错也只承担相应补充责任，而非连带责任'},{id:'b',text:'该主张成立；学校与刘某连带赔偿全部损失'},{id:'c',text:'学校应承担全部责任'}],
+    why:{fact:'要写客观事实：刘某翻墙打人、学校管理有漏洞，而不是直接写“共同承担”。',law:'连带责任必须有法律明确规定或当事人约定，本案不满足。',conclusion:'结论要区分“责任成立”与“责任形态”。'},
+    harm:{fact:'若认定共同侵权，学校会被错误地放在第一顺位。',law:'若用第1168条，学校要为陌生人的行为全额买单。',conclusion:'若判连带，学校全额赔付后向刘某追偿大概率落空，其他学生的设施更新被推迟。'},
+    harmOpt:{law:{b:'若用第1168条共同侵权，学校要为陌生人的行为全额买单，本校教育经费被挤占。',c:'若用第1199条过错推定，13岁的小周被当成无民事行为能力人，学校要自证清白，举证责任被错误倒置。'}}
+   },
+   {title:'审查任务二：学校应承担何种性质的责任？',
+    fact:[{id:'a',text:'保安脱岗、监控盲区，说明学校未尽到教育、管理职责'},{id:'b',text:'学校已尽管理职责，不存在过错'},{id:'c',text:'学校是损害发生的唯一原因'}],
+    law:[{id:'a',text:'第1200条过错责任＋第1201条相应补充责任；承担补充责任后可向第三人追偿'},{id:'b',text:'第1168条共同侵权连带责任'},{id:'c',text:'第1199条过错推定，学校需自证清白'}],
+    conclusion:[{id:'a',text:'学校承担相应的补充责任；在执行刘某财产后仍不能履行的范围内，承担与其过错相适应的补充赔偿，承担后可向刘某追偿'},{id:'b',text:'学校与刘某连带赔偿全部损失'},{id:'c',text:'学校只承担次要责任即可'}],
+    why:{fact:'保安脱岗、监控盲区是“未尽管理职责”的证据，必须在事实层回扣。',law:'要同时写过错责任前提和补充责任形态。',conclusion:'补充责任要写清顺位（执行第三人财产后）和范围（与其过错相适应）。'},
+    harm:{fact:'若否认学校过错，小周的治疗费将全部压在刘某身上。',law:'若用过错推定，学校责任范围会被错误放大。',conclusion:'若判“次要责任”，这是非法定形态，小周的实际获赔额无法确定。'},
+    harmOpt:{law:{b:'若用第1168条，学校与刘某连带全赔，学校替校外人员承担第一顺位责任。',c:'若用第1199条，13岁的小周被当成无民事行为能力人，学校要自证清白，举证责任被错误倒置。'}}
+   }
+  ],
+  vfeedback:'“有过错”解决的是学校责任<b>是否成立</b>，“补充责任”解决的是学校<b>在什么顺位、以什么范围</b>承担责任。把两者混同，等于把补充责任当成了连带责任。',
+  variant:{q:'某小学（学生7岁）与某中学（学生13岁）发生同样的校内学生伤害，学校责任的归责原则是否相同？',
+   opts:[{t:'相同，学校都承担过错推定责任',ok:false},{t:'不同，小学适用过错推定，中学适用过错责任',ok:true},{t:'相同，学校都承担无过错责任',ok:false}],
+   fb:'无民事行为能力人受损害适用第1199条过错推定；限制民事行为能力人受损害适用第1200条过错责任，需由受害人一方证明学校未尽职责。',
+   fbBad:'行为能力状态决定归责原则：不满8周岁→过错推定；限制民事行为能力人→过错责任，不能一概而论。'}
+ },
+ l3:{
+  key:'l3',no:'03',title:'帖子删不掉的那几天',type:'网络平台名誉权侵权',caseno:'案卷 JR-2026-03',
+  principle:'通知—删除规则下的间接侵权',layer:'用户直接责任 + 平台对扩大部分连带',
+  tags:['通知—删除','扩大部分'],
+  brief:'审查网络服务提供者责任的通知—删除逻辑，以及平台责任限于扩大部分。',
+  meta:'案由：名誉权纠纷　|　审查员：你　|　案号：JR-2026-03',
+  dossier:'<span class="src" data-id="f1">甲因与乙有矛盾，在某社交平台发布多条捏造事实的帖子，称乙“诈骗同学钱款”，传播较广。</span><span class="src" data-id="f2">乙发现后，按照平台公示的投诉渠道提交了包含初步侵权证据和真实身份信息的通知，要求删除。</span><span class="src" data-id="f3">平台收到通知后未及时处理</span>，<span class="src" data-id="f4">帖子继续传播了5天，乙的社会评价进一步降低</span>。<span class="src" data-id="x2">乙起诉甲和平台，要求二者连带赔偿全部损害。</span><span class="src" data-id="x1">平台辩称“平台不知道帖子侵权”。</span>',
+  question:'平台是否应当与甲承担连带责任？如果是，责任范围是全部损害还是扩大部分的损害？分别说明理由。',
+  factMust:['f2','f3'],
+  facts:[
+   {id:'f1',text:'甲在平台发布多条捏造事实的帖子，称乙“诈骗同学钱款”',type:'fact',fb:'网络用户直接侵权，侵害乙的名誉权。',know:'捏造事实损害他人社会评价，构成名誉权侵权，发布者是直接责任人。',harm:'若漏掉捏造事实，甲的责任基础消失，乙无法向真正的造谣者索赔。',src:'f1'},
+   {id:'f2',text:'乙提交包含初步侵权证据和真实身份信息的通知，要求删除',type:'fact',fb:'合格通知是第1195条通知—删除规则的触发点。',know:'有效通知需包含初步证据和权利人真实身份信息，二者缺一不可。',harm:'若漏掉“合格通知”，平台的责任触发点就会落到“知道或应当知道”，丢失“扩大部分”这一关键限定。',src:'f2'},
+   {id:'f3',text:'平台收到通知后未及时采取必要措施',type:'fact',fb:'平台不作为，是连带责任成立的关键。',know:'第1195条以“接到通知后未及时采取必要措施”为责任基础。',harm:'若漏掉平台的不作为，平台就完全脱离责任，谣言可以继续挂在平台上。',src:'f3'},
+   {id:'f4',text:'帖子在通知后继续传播5天，乙的社会评价进一步降低',type:'fact',fb:'损害扩大部分，是平台责任的范围界限。',know:'平台只对通知后未及时删除导致的扩大损害负责，这是责任范围的硬约束。',harm:'若漏掉“扩大5天”，就无法划出平台的责任边界，容易判成全额赔偿。',src:'f4'},
+   {id:'f5',text:'帖子在通知前已传播较广',type:'fact',fb:'通知前损害由发布者自行承担，与平台责任区间不同。',know:'通知前后的损害分属两个责任区间，这是“扩大部分”规则的实质。',harm:'若把通知前损害也算给平台，平台会过度承担责任。',src:'f1'},
+   {id:'x1',text:'平台：“平台不知道帖子侵权”',type:'eval',fb:'这是平台的辩解，不是定案依据。',know:'本案责任基础是收到合格通知后未处理，不是平台是否“知道”。',harm:'若采信“不知道”辩解，平台收到通知后拖5天也不用负责，乙的名誉损害继续扩散。',src:'x1'},
+   {id:'x2',text:'乙：“平台应连带赔偿全部损害”',type:'eval',fb:'这是待审查的主张，不是事实本身。',know:'连带责任的范围由法律限定，不能由当事人主张直接确定。',harm:'若判平台全赔，平台会提高审核费率，成本转嫁给全体用户，而造谣者甲的责任被稀释。',src:'x2'}
+  ],
+  cards:[
+   {id:'A',no:'民法典第1194条',txt:'网络用户、网络服务提供者利用网络侵害他人民事权益的，应当承担侵权责任。法律另有规定的，依照其规定。',know:'本条是网络侵权的一般规定，确定网络用户甲作为直接侵权人的责任；平台责任另有特别规则。',impact:''},
+   {id:'B',no:'民法典第1195条',txt:'网络用户利用网络服务实施侵权行为的，权利人有权通知网络服务提供者采取删除、屏蔽、断开链接等必要措施。网络服务提供者接到通知后未及时采取必要措施的，对损害的扩大部分与该网络用户承担连带责任。',know:'本条确立<b>通知—删除</b>规则：以合格通知为触发，以“未及时采取措施”为责任基础，连带责任严格限于<b>扩大部分</b>。',impact:''},
+   {id:'C',no:'民法典第1197条',txt:'网络服务提供者知道或者应当知道网络用户利用其网络服务侵害他人民事权益，未采取必要措施的，与该网络用户承担连带责任。',know:'',impact:'脱离“通知”事实基础适用第1197条，要么让平台为通知前传播买单，要么借“不知道”逃避通知后的责任，乙都得不到精准救济。'},
+   {id:'D',no:'民法典第1165条第1款',txt:'行为人因过错侵害他人民事权益造成损害的，应当承担侵权责任。',know:'',impact:'用一般过错条款，乙要证明平台“有过错”，举证门槛极高；平台只要辩称“流程合规”就可能脱责，5天的扩散无人负责。'},
+   {id:'E',no:'民法典第1175条',txt:'损害是因第三人造成的，第三人应当承担侵权责任。',know:'',impact:'把甲当成“第三人”免责，平台的不作为就无人评价——乙面对的只有造谣者一人，而谣言已在平台扩散5天。'}
+  ],
+  slots:[{id:'principle',name:'① 用户责任依据'},{id:'layer',name:'② 平台责任依据'}],
+  rules:{principle:'A',layer:'B'},
+  wrong:{
+   C:{head:'责任基础混淆',where:'本案事实基础是乙已发出合格通知、平台收到后未处理，这是第1195条的通知—删除路径。第1197条针对的是没有通知时平台“知道或应当知道”的情形。',harm:'后果：丢失“扩大部分”这一限定，责任范围会被错误放大或缩小。',fix:'layer'},
+   D:{head:'遗漏平台特别规则',where:'第1165条是一般过错责任，不足以判断网络平台的不作为责任。本案应适用第1195条的特别规则。',harm:'后果：乙举证困难，平台可能借“流程合规”脱责。',fix:'layer'},
+   E:{head:'条款不适用',where:'第1175条是第三人过错一般条款，不能替代第1195条对平台不作为责任的精确判断。',harm:'后果：平台的不作为无人评价，谣言继续扩散。',fix:'layer'},
+   A:{head:'条款位置不对',where:'第1194条确定网络用户甲的直接责任，应放入①号槽。',harm:'后果：直接侵权人的责任缺位。',fix:'principle'},
+   B:{head:'条款位置不对',where:'第1195条规定平台责任，应放入②号槽。',harm:'后果：平台的通知—删除责任无法认定。',fix:'layer'}
+  },
+  submitHints:{
+   principle:'你只处理了平台责任，尚未确定网络用户甲的直接责任。请先用第1194条锁定发起侵权的行为人。',
+   layer:'你确定了甲的直接责任，但尚未处理平台不作为这一层。请检索以“通知”为触发、限定“扩大部分”的条款。'
+  },
+  confuse:[
+   ['“通知—删除” vs “知道或应当知道”','第1195条以合格通知为触发；第1197条以平台知道或应当知道为触发，不以通知为前提。事实基础不同。'],
+   ['连带责任限于扩大部分','平台只对通知后未及时采取措施导致的扩大损害承担连带责任；通知前损害由发布者自行承担。'],
+   ['“连带” ≠ “全赔”','“连带”解决责任形态，“扩大部分”解决责任范围。漏掉“扩大部分”，就是用连带责任覆盖通知前损害。']
+  ],
+  verdicts:[
+   {title:'审查任务一：平台是否应当与甲承担连带责任？',
+    fact:[{id:'a',text:'甲捏造事实发布帖子侵害乙的名誉权；乙发出合格通知；平台未及时处理，损害继续扩大'},{id:'b',text:'平台不知道帖子侵权，不应承担责任'},{id:'c',text:'平台是帖子的发布者'}],
+    law:[{id:'a',text:'第1194条确定甲的直接责任；第1195条规定平台对扩大部分与网络用户承担连带责任'},{id:'b',text:'第1197条平台知道或应当知道侵权而未采取措施，承担连带责任'},{id:'c',text:'第1165条一般过错责任'}],
+    conclusion:[{id:'a',text:'平台应对通知后扩大部分的损害与甲承担连带责任；乙要求对全部损害连带的主张超出法定范围'},{id:'b',text:'平台对全部损害与甲承担连带责任'},{id:'c',text:'平台不承担任何责任'}],
+    why:{fact:'要写合格通知与未及时处理这两个触发事实，而不是平台的辩解。',law:'第1194条管直接责任，第1195条管平台不作为，两条缺一不可。',conclusion:'必须同时回答“是否连带”和“范围多大”。'},
+    harm:{fact:'若采信平台辩解，5天的扩散无人负责。',law:'若用第1197条，责任范围失去“扩大部分”限定。',conclusion:'若判平台无责，乙只能向可能无赔偿能力的甲索赔，谣言帖继续挂着。'},
+    harmOpt:{law:{b:'若用第1197条，等于把本案当成“平台知道或应当知道”的情形，忽略合格通知这一触发点，责任范围失去“扩大部分”限定。',c:'若用第1165条一般过错责任，平台可辩称自己无过错而完全免责，5天的扩散无人负责。'}}
+   },
+   {title:'审查任务二：乙要求平台连带赔偿全部损害的主张是否成立？',
+    fact:[{id:'a',text:'通知前的传播与通知后未处理导致的扩大损害，是两个不同的责任区间'},{id:'b',text:'平台从帖子发布时起就应对全部损害负责'},{id:'c',text:'平台收到通知即应对全部损害负责'}],
+    law:[{id:'a',text:'第1195条的连带责任明确限定于“损害的扩大部分”；通知前损害由网络用户自行承担'},{id:'b',text:'第1168条共同侵权，对全部损害承担连带责任'},{id:'c',text:'第1197条知道或应当知道，对全部损害连带'}],
+    conclusion:[{id:'a',text:'该主张部分不成立；平台仅就通知后继续传播所扩大的损害部分承担连带责任，通知前损害由甲承担'},{id:'b',text:'该主张成立；平台应连带赔偿全部损害'},{id:'c',text:'平台不承担任何责任'}],
+    why:{fact:'两个责任区间是本题的题眼，必须在事实层切开。',law:'第1195条的文字明确限定“扩大部分”。',conclusion:'结论要点出“部分不成立”，而不是简单的成立或不成立。'},
+    harm:{fact:'若不区分区间，平台责任范围无法计算。',law:'若用第1168条，平台为通知前损害买单。',conclusion:'若判全赔，平台加强审核，合法表达也可能被误删，全体用户的表达空间被压缩。'},
+    harmOpt:{law:{b:'若用第1168条共同侵权，平台要为通知前甲自己造成的损害买单，责任范围被错误扩大。',c:'若用第1197条，等于把本案当成“平台知道或应当知道”的情形，忽略合格通知这一触发点，责任范围失去“扩大部分”的限定。'}}
+   }
+  ],
+  vfeedback:'“连带”解决的是<b>责任形态</b>，“扩大部分”解决的是<b>责任范围</b>。两者缺一不可；漏掉“扩大部分”，就是用连带责任覆盖了平台不应承担的通知前损害。',
+  variant:{q:'平台在没有收到通知的情况下，已通过人工审核明确知道某帖子侵权却未处理。此时适用哪一条？',
+   opts:[{t:'第1195条通知—删除规则',ok:false},{t:'第1197条知道或应当知道规则',ok:true},{t:'平台没有收到通知就永远不担责',ok:false}],
+   fb:'第1197条以平台“知道或者应当知道”侵权为触发，不以权利人发出通知为前提；第1195条以合格通知为触发。',
+   fbBad:'没有通知不等于平台永远不担责。第1197条针对平台知道或应当知道而未采取措施的情形。'}
+ }
+};
+
+const L4={
+ questions:[
+  {q:'某工厂排污致农田受损，工厂证明“已按标准处理，没有过错”。工厂能否以“无过错”为由不承担侵权责任？',
+   opts:['能，没有过错就不承担责任','不能，环境污染责任属于无过错责任，“没有过错”不构成免责事由','能，只要符合排放标准即免责'],
+   answer:1,link:'l1',
+   correct:'不能。环境污染责任属于法律规定的<b>无过错责任</b>，“没有过错”不构成免责事由。',
+   harm:'若判工厂免责，受污染农田的农户将拿不到任何赔偿，土壤修复费用无人承担。',
+   review:'对应第一宗案卷：无过错责任 ≠ 无责任。'},
+  {q:'狗被路人故意激怒后咬伤他人，狗主人赔偿后能否向该路人追偿？',
+   opts:['不能，狗主人自己没过错','可以，对外承担无过错责任后有权向有过错的第三人追偿','只有在路人被判刑后才能追偿'],
+   answer:1,link:'l1',
+   correct:'可以。饲养人对外承担无过错责任后，有权向有过错的第三人追偿；<b>对外责任与追偿关系是两个层次</b>。',
+   harm:'若否定追偿，有过错的激怒者完全脱身，饲养人独自承担本可转嫁的损失。',
+   review:'对应第一宗案卷：第三人过错不当然免除对外责任，但有追偿关系。'},
+  {q:'校外人员进校打伤学生，学校保安脱岗。学校应承担连带责任还是补充责任？',
+   opts:['连带责任，因为学校有过错','相应的补充责任，第三人是第一顺位责任人','次要责任，与第三人按份承担'],
+   answer:1,link:'l2',
+   correct:'<b>相应的补充责任</b>，不是连带责任。第三人是第一顺位责任人；学校在强制执行第三人财产后仍不能履行的范围内，承担与其过错相应的补充责任。',
+   harm:'若判连带，学校为陌生人行为全额买单，其他学生的教育经费被挤占。',
+   review:'对应第二宗案卷：补充责任 ≠ 连带责任。'},
+  {q:'幼儿园（无民事行为能力人）和初中（限制民事行为能力人）发生同样的学生伤害，学校责任的归责原则是否相同？',
+   opts:['相同，学校都承担过错推定责任','不同，前者过错推定（第1199条），后者过错责任（第1200条）','相同，学校都承担无过错责任'],
+   answer:1,link:'l2',
+   correct:'<b>不同</b>。无民事行为能力人受损害，学校承担<b>过错推定</b>责任（第1199条）；限制民事行为能力人受损害，学校承担<b>过错责任</b>（第1200条）。',
+   harm:'若一概适用过错推定，学校在初中生伤害案中被错误要求自证清白。',
+   review:'对应第二宗案卷：行为能力状态决定归责原则。'},
+  {q:'平台接到合格侵权通知后未及时删帖，帖子又传播了3天。平台对通知前已经造成的损害是否承担连带责任？',
+   opts:['承担，因为平台最终没有删帖','不承担，连带责任限于通知后未及时措施造成的扩大部分','承担一半'],
+   answer:1,link:'l3',
+   correct:'<b>不承担</b>。第1195条的连带责任限于<b>通知后未及时采取措施所造成的扩大部分</b>，通知前的损害由发布者自行承担。',
+   harm:'若判平台对通知前损害负责，平台会过度审核，合法表达也会被误删。',
+   review:'对应第三宗案卷：连带责任的范围限于扩大部分。'},
+  {q:'平台在没有收到通知的情况下，已经通过人工审核明确知道某帖子侵权，却未处理。此时适用“通知—删除”规则还是“知道或应当知道”规则？',
+   opts:['适用第1195条通知—删除规则','适用第1197条知道或应当知道规则，不以通知为前提','平台没有收到通知就永远不担责'],
+   answer:1,link:'l3',
+   correct:'适用<b>第1197条</b>（知道或者应当知道而未采取必要措施，承担连带责任），<b>不以权利人发出通知为前提</b>。',
+   harm:'若认为没通知就永远不担责，平台可以明知侵权仍放任，受害人救济落空。',
+   review:'对应第三宗案卷：“知道”与“通知”是两条不同的触发路径。'}
+ ],
+ must:[0,2,4]
+};
+
+/* ==================== 状态 ==================== */
+const STORE_KEY='mockJudgeTort_v4';
+function blankState(){
+ const lv={};Object.keys(LEVELS).forEach(k=>lv[k]={facts:[],factErrors:0,laws:{},verdicts:{},verdictOk:{},verdictSubmitted:{},score:0,best:0,passed:false});
+ return {levels:lv,l4:{answers:{},passed:false,score:0,best:0},current:null};
+}
+let state=blankState();
+try{const s=localStorage.getItem(STORE_KEY);if(s){const p=JSON.parse(s);if(p&&p.levels)state=Object.assign(blankState(),p)}}catch(e){}
+function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch(e){}}
+
+let curKey=null,selectedFact=null,selectedLaw=null,timerId=null,timeLeft=120,l4Locked=false,pendingHighlight=null;
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const L=()=>LEVELS[curKey],S=()=>state.levels[curKey];
+/* 稳定洗牌：同一局顺序固定，重开新局重新洗，避免“正确答案总在第一个” */
+let runSeed=1;
+function hashSeed(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function shuffled(arr,salt){
+  let s=hashSeed(runSeed+':'+salt),a=arr.slice();
+  for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;const j=s%(i+1);const t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
+function newRound(){runSeed++}
+
+/* ==================== 通用 ==================== */
+let toastTimer;
+function toast(msg,type){const el=$('#toast');el.className='show '+(type||'');el.innerHTML=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.className='',3200)}
+function modal(head,body,type,extra){
+ $('#modal-head').innerHTML=(type==='warn'?'⚠ ':'')+head;$('#modal-head').className='mhead '+(type||'');
+ let html=body;
+ if(extra&&extra.where)html+='<div class="msec where"><b>错在哪里：</b>'+extra.where+'</div>';
+ if(extra&&extra.harm)html+='<div class="msec harm"><b>你这样判，会产生什么后果：</b>'+extra.harm+'</div>';
+ $('#modal-body').innerHTML=html;
+ const foot=$('#modal-foot');foot.innerHTML='';
+ if(extra&&extra.source){const b=document.createElement('button');b.className='btn ghost';b.textContent='🔍 回卷宗看原文 ↗';b.onclick=()=>{closeModal();go('s-case',1);setTimeout(()=>highlightSource(extra.source),120)};foot.appendChild(b)}
+ if(extra&&extra.fix){const b=document.createElement('button');b.className='btn primary';b.textContent='去修改 ↓';b.onclick=()=>{closeModal();gotoFix(extra.fix,extra.target)};foot.appendChild(b)}
+ if(!foot.children.length){const b=document.createElement('button');b.className='btn primary';b.textContent='明白了';b.onclick=closeModal;foot.appendChild(b)}
+ $('#modal-mask').classList.add('show');
+}
+function closeModal(){$('#modal-mask').classList.remove('show')}
+$('#modal-mask').addEventListener('click',e=>{if(e.target.id==='modal-mask')closeModal()});
+
+function cheer(title,sub,knowledge){
+ const box=$('#cheer-box');
+ box.innerHTML='<div class="medal-gavel"><svg viewBox="0 0 52 52" aria-hidden="true"><g transform="rotate(-40 26 26)"><rect x="9" y="12" width="34" height="15" rx="2.5" fill="url(#gvWood)" stroke="#2c1a0e" stroke-width="1"/><rect x="9" y="12" width="5" height="15" rx="1.5" fill="url(#gvMetal)" stroke="#5d6875" stroke-width=".5"/><rect x="38" y="12" width="5" height="15" rx="1.5" fill="url(#gvMetal)" stroke="#5d6875" stroke-width=".5"/><rect x="15.5" y="13.8" width="21" height="2" rx="1" fill="#fff" opacity=".18"/><rect x="23" y="26" width="6" height="20" rx="3" fill="url(#gvWood)" stroke="#2c1a0e" stroke-width="1"/><rect x="23" y="41" width="6" height="5" rx="2" fill="url(#gvMetal)" stroke="#5d6875" stroke-width=".5"/></g></svg></div><div class="ctitle">'+title+'</div><div class="cscore">'+sub+'</div><div class="cknow"><b>知识补充：</b>'+knowledge+'</div><button class="btn" onclick="closeCheer()">继续审查 →</button>';
+ const colors=['var(--field)','var(--gold)','#6fb99a','#c9a227','#2f8f6b'];
+ for(let i=0;i<14;i++){const c=document.createElement('i');c.className='confetti';c.style.left=(5+Math.random()*90)+'%';c.style.background=colors[i%colors.length];c.style.animationDelay=(Math.random()*.4)+'s';box.appendChild(c)}
+ $('#cheer-mask').classList.add('show');
+}
+function closeCheer(){$('#cheer-mask').classList.remove('show')}
+function highlightSource(id){
+ $$('.dossier .src').forEach(e=>e.classList.remove('hl'));
+ const el=$('.dossier .src[data-id="'+id+'"]');
+ if(el){el.classList.add('hl');el.scrollIntoView({block:'center',behavior:'smooth'})}
+}
+function highlightNeeded(){if(pendingHighlight)setTimeout(()=>highlightSource(pendingHighlight),150)}
+function gotoFix(slot,target){
+ if(slot==='verdict'){
+  go('s-verdict',4);
+  setTimeout(()=>{const item=document.querySelector('.chain-item.bad select')||document.querySelector('[data-slot="'+target+'"] select');if(item){item.scrollIntoView({block:'center',behavior:'smooth'});if(item.closest('.chain-item'))item.closest('.chain-item').classList.add('bad')}},120);
+ }else{
+  go('s-laws',3);
+  setTimeout(()=>{const el=$('.slot[data-slot="'+slot+'"]');if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash')}},120);
+ }
+}
+function allDone(){return Object.keys(LEVELS).every(k=>state.levels[k].passed)&&state.l4.passed}
+function go(screenId,step){if(screenId!=='s-l4'&&timerId){clearInterval(timerId);timerId=null};if(screenId==='s-home')renderHome();$$('.screen').forEach(s=>s.classList.remove('active'));$('#'+screenId).classList.add('active');$('#progress').classList.toggle('champion',allDone());updateProgress(step);window.scrollTo({top:0,behavior:'smooth'})}
+function updateProgress(step){$$('.pstep').forEach(el=>{const n=+el.dataset.step;el.classList.toggle('done',n<step);el.classList.toggle('cur',n===step)})}
+
+/* ==================== 案卷目录 ==================== */
+function renderHome(){
+ const keys=Object.keys(LEVELS);
+ $('#level-grid').innerHTML=keys.map(k=>{
+  const lv=LEVELS[k],st=state.levels[k];
+  const inProgress=st.facts.length>0||Object.keys(st.laws).length>0||Object.keys(st.verdicts).length>0;
+  const status=st.passed?'<span class="status pass">✓ 已结案</span>':(st.score>0?'<span class="status fail">⚠ 已审查 · 未结案</span>':(inProgress?'<span class="status fail">审查中</span>':'<span class="status">待审查</span>'));
+  const best=st.best>0?'<span class="best">★ 最高 '+st.best+' 分</span>':'<span class="best" style="opacity:.5">暂无成绩</span>';
+  const btns=st.passed
+   ? '<div class="lvbtns"><button class="btn ghost" onclick="viewArchive(\''+k+'\')">查看归档</button><button class="btn primary" onclick="restartLevel(\''+k+'\')">重新审查 ↺</button></div>'
+   : (inProgress
+     ? '<div class="lvbtns"><button class="btn ghost" onclick="restartLevel(\''+k+'\')">重新审查 ↺</button><button class="btn primary" onclick="openLevel(\''+k+'\')">继续审查 →</button></div>'
+     : '<div class="lvbtns"><button class="btn primary" onclick="openLevel(\''+k+'\')">开始审查 →</button></div>');
+  return '<div class="lv"><div class="lvtop"><span class="lvno">'+lv.no+'</span><h3>'+lv.title+'</h3><span class="lvtype">'+lv.type+'</span><span class="caseno">'+lv.caseno+'</span></div><div class="lvbody"><div class="tags">'+lv.tags.map(t=>'<span>'+t+'</span>').join('')+'</div><div class="meta"><b>归责原则：</b>'+lv.principle+'<br><b>责任层次：</b>'+lv.layer+'<br>'+lv.brief+'</div><div class="lvfoot">'+best+status+btns+'</div></div></div>';
+ }).join('')+'<div class="lv l4"><div class="lvtop"><span class="lvno">04</span><h3>混合辨析庭</h3><span class="lvtype">限时速判</span><span class="caseno">案卷 JR-2026-04</span></div><div class="lvbody"><div class="tags"><span>6 道速判</span><span>综合迁移</span></div><div class="meta"><b>开启条件：</b>前三宗案卷结案<br><b>通关要求：</b>正确率 ≥5/6 且第1、3、5题全对</div><div class="lvfoot">'+(state.l4.best>0?'<span class="best">★ 最高 '+state.l4.best+' 分</span>':'<span class="best" style="opacity:.5">暂无成绩</span>')+(state.l4.passed?'<span class="status pass">✓ 已结案</span>':(state.l4.best>0?'<span class="status fail">⚠ 未结案</span>':'<span class="status">待开启</span>'))+(Object.keys(LEVELS).every(k=>state.levels[k].passed)
+   ? (state.l4.best>0?'<div class="lvbtns"><button class="btn ghost" onclick="viewL4Archive()">查看归档</button><button class="btn primary" onclick="startL4(true)">重新速判 ↺</button></div>':'<div class="lvbtns"><button class="btn primary" onclick="startL4()">进入速判 →</button></div>')
+   : '<div class="lvbtns"><button class="btn ghost" disabled>需先结案前三宗</button></div>')+'</div></div></div>';
+}
+
+/* ==================== 第一至三关 ==================== */
+function openLevel(k){
+ if(!LEVELS[k])return;
+ newRound();curKey=k;state.current=k;save();
+ const lv=L();
+ $('#case-title').textContent=lv.title;$('#case-type').textContent=lv.caseno;
+ $('#case-meta').innerHTML=lv.meta;$('#case-text').innerHTML=lv.dossier;$('#case-q').innerHTML=lv.question;
+ $('#facts-hint').textContent='目标：至少 5 项定案依据';
+ $('#laws-hint').textContent=lv.slots.map(s=>s.name).join(' + ');
+ $('#laws-lead').innerHTML='从检索结果中选择适用条款，分别放入下方槽位。'+lv.brief;
+ pendingHighlight=null;initFacts();initLaws();initVerdict();go('s-case',1);
+}
+function initFacts(){renderFacts();$('#fact-status').innerHTML='提示：请只依据卷宗中<b>客观发生的事实</b>作判断；当事人的辩解、评价与结论主张不能作为定案依据。拿不准时点“查看卷宗原文”。'}
+function renderFacts(){
+ const lv=L(),st=S(),remain=lv.facts.filter(f=>!st.facts.includes(f.id));
+ $('#fact-pool').innerHTML=shuffled(remain,'facts').map(f=>'<div class="doc-card" draggable="true" data-id="'+f.id+'">'+f.text+'</div>').join('')||'<div class="drop-hint">材料已全部核查</div>';
+ $$('#fact-pool .doc-card').forEach(el=>{
+  el.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',el.dataset.id);el.classList.add('dragging')});
+  el.addEventListener('dragend',()=>el.classList.remove('dragging'));
+  el.addEventListener('click',()=>{selectedFact=el.dataset.id;$$('#fact-pool .doc-card').forEach(c=>c.classList.toggle('selected',c===el));toast('已选中，点击右侧"核查确认区"放入（也可直接拖拽）')});
+ });
+ $('#fact-count').textContent='剩余 '+remain.length+' 项';$('#fact-selected').textContent='已确认 '+st.facts.length+' / 5';
+ $('#fact-drop').innerHTML=st.facts.map(id=>{const f=lv.facts.find(x=>x.id===id);return '<div class="fact-chip"><span>'+f.text+'</span><span class="rm" data-id="'+id+'">×</span></div>'}).join('')||'<div class="drop-hint">将定案依据移入此区<br>（也可先点材料，再点此区）</div>';
+ $$('#fact-drop .rm').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();st.facts=st.facts.filter(x=>x!==el.dataset.id);selectedFact=null;save();renderFacts()}));
+ if(st.facts.length>=5&&lv.factMust.every(id=>st.facts.includes(id)))$('#fact-status').innerHTML='<b style="color:var(--field)">✓ 事实链已完整</b>：可以进入法条检索。';
+}
+function addFact(id){
+ const f=L().facts.find(x=>x.id===id),st=S();if(!f)return;
+ if(f.type==='eval'){
+  st.factErrors++;const el=$('#fact-pool .doc-card[data-id="'+id+'"]');if(el){el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),450)}
+  pendingHighlight=f.src;save();
+  modal('这项材料不能作为定案依据',f.fb,'warn',{where:f.know,harm:f.harm,source:f.src});return;
+ }
+ if(st.facts.includes(id))return;
+ st.facts.push(id);selectedFact=null;save();renderFacts();
+ cheer('核查通过 · 事实链 +1','已确认 '+st.facts.length+' 项定案依据',f.know);
+}
+const fd=$('#fact-drop');
+fd.addEventListener('dragover',e=>{e.preventDefault();fd.classList.add('over')});
+fd.addEventListener('dragleave',()=>fd.classList.remove('over'));
+fd.addEventListener('drop',e=>{e.preventDefault();fd.classList.remove('over');const id=e.dataTransfer.getData('text/plain');if(id)addFact(id)});
+fd.addEventListener('click',()=>{if(selectedFact)addFact(selectedFact)});
+function submitFacts(){
+ const lv=L(),st=S();
+ if(st.facts.length<5||!lv.factMust.every(id=>st.facts.includes(id))){
+  const miss=lv.factMust.filter(id=>!st.facts.includes(id)),first=lv.facts.find(f=>f.id===miss[0]);
+  modal('事实链存在缺口','关键事实尚未确认，无法进入法条检索。','warn',{where:lv.submitHints.principle,harm:'若带着缺口判案，受害人的赔偿请求会在事实层面被驳回。',source:first?first.src:null});return;
+ }
+ go('s-laws',3);
+}
+function initLaws(){renderLaws()}
+function renderLaws(){
+ const lv=L(),st=S(),used=Object.values(st.laws).filter(Boolean);
+ $('#law-pool').innerHTML=shuffled(lv.cards,'cards').map(c=>'<div class="law-card '+(used.includes(c.id)?'used':'')+' '+(selectedLaw===c.id?'selected':'')+'" draggable="'+(used.includes(c.id)?'false':'true')+'" data-id="'+c.id+'"><span class="no">'+c.no+'</span><span class="txt">'+c.txt+'</span></div>').join('');
+ $$('#law-pool .law-card:not(.used)').forEach(el=>{
+  el.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',el.dataset.id));
+  el.addEventListener('click',()=>{selectedLaw=el.dataset.id;$$('#law-pool .law-card').forEach(c=>c.classList.toggle('selected',c===el));toast('已选中条文，点击对应槽位放入（也可直接拖拽）')});
+ });
+ const slots=$('#law-slots');
+ slots.innerHTML=lv.slots.map(s=>{
+  const id=st.laws[s.id];
+  if(id){const c=lv.cards.find(x=>x.id===id);return '<div class="slot filled" data-slot="'+s.id+'"><div class="slotname">'+s.name+' <span class="clear" data-clear="'+s.id+'">清除</span></div><div class="slotval">'+c.no+'</div><div class="slothint">'+c.txt.slice(0,42)+'…</div></div>'}
+  return '<div class="slot" data-slot="'+s.id+'"><div class="slotname">'+s.name+' <span class="clear" data-clear="'+s.id+'">清除</span></div><div class="slothint">点击或拖入条文</div></div>';
+ }).join('');
+ $$('.slot').forEach(el=>{
+  el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('over')});
+  el.addEventListener('dragleave',()=>el.classList.remove('over'));
+  el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('over');placeLaw(e.dataTransfer.getData('text/plain'),el.dataset.slot)});
+  el.addEventListener('click',e=>{if(e.target.classList.contains('clear'))return;if(selectedLaw)placeLaw(selectedLaw,el.dataset.slot)});
+ });
+ $$('.slot .clear').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();st.laws[el.dataset.clear]=null;selectedLaw=null;save();renderLaws()}));
+ if(lv.slots.every(s=>st.laws[s.id]===lv.rules[s.id]))$('#law-status').innerHTML='<b style="color:var(--field)">✓ 法条链条完整</b>：归责依据与责任层次依据均已就位。';
+}
+function placeLaw(id,slot){
+ if(!id)return;const lv=L(),st=S();
+ if(st.laws[slot]===id){selectedLaw=null;return}
+ if(lv.rules[slot]===id){
+  st.laws[slot]=id;selectedLaw=null;save();renderLaws();
+  cheer('检索成功 · 条款锁定',lv.cards.find(c=>c.id===id).no,lv.cards.find(c=>c.id===id).know);return;
+ }
+ const w=lv.wrong[id];
+ if(w){modal(w.head,'这条规定不能直接用于本槽位。','warn',{where:w.where,harm:w.harm,fix:w.fix,source:'f1'});return}
+ toast('该条文不适合这个槽位，请重新选择','warn');
+}
+function submitLaws(){
+ const lv=L(),st=S(),missing=lv.slots.filter(s=>st.laws[s.id]!==lv.rules[s.id]);
+ if(missing.length){
+  const s=missing[0],wrongId=st.laws[s.id];
+  if(wrongId&&lv.wrong[wrongId]){const w=lv.wrong[wrongId];modal(w.head,'该条文无法支撑本项判断。','warn',{where:w.where,harm:w.harm,fix:w.fix});return}
+  modal('法条检索不完整','尚未完成全部槽位的检索。','warn',{where:lv.submitHints[s.id],harm:'缺少法条支撑，判决会被认定为“理由不全”。',fix:s.id});return;
+ }
+ go('s-verdict',4);
+}
+function initVerdict(){renderVerdict()}
+function renderVerdict(){
+ const lv=L(),st=S();
+ const done=lv.verdicts.filter((_,i)=>st.verdictOk['v'+i]).length;
+ $('#verdict-stats').innerHTML='<div class="cstat"><span class="cs-k">案卷</span><span class="cs-v">'+lv.caseno+'</span></div>'
+  +'<div class="cstat"><span class="cs-k">已核查依据</span><span class="cs-v">'+st.facts.length+' 项</span></div>'
+  +'<div class="cstat"><span class="cs-k">已锁定条款</span><span class="cs-v">'+Object.values(st.laws).filter(Boolean).length+' 条</span></div>'
+  +'<div class="cstat"><span class="cs-k">判断通过</span><span class="cs-v">'+done+' / '+lv.verdicts.length+'</span></div>'
+  +'<div class="cstat"><span class="cs-k">本案成绩</span><span class="cs-v '+(st.passed?'ok':'')+'">'+(st.passed?'★ '+st.best+' 分':(done===lv.verdicts.length?'待结案':'待判定'))+'</span></div>';
+ $('#verdict-area').innerHTML=lv.verdicts.map((v,vi)=>{
+  const key='v'+vi;
+  if(!st.verdicts[key])st.verdicts[key]={};if(!st.verdictOk[key])st.verdictOk[key]=false;if(!st.verdictSubmitted[key])st.verdictSubmitted[key]=false;
+  const sel=(slot,label)=>'<div class="chain-item"><label>'+label+'</label><select data-v="'+key+'" data-slot="'+slot+'"><option value="">— 请选择 —</option>'+shuffled(v[slot],key+slot).map(o=>'<option value="'+o.id+'" '+(st.verdicts[key][slot]===o.id?'selected':'')+'>'+o.text+'</option>').join('')+'</select></div>';
+  const sub=st.verdictSubmitted[key],ok=st.verdictOk[key];
+  return '<div class="verdict-block"><div class="vb-head">⚖️ '+v.title+'</div><div class="vb-body"><div class="chain">'+sel('fact','① 事实认定')+sel('law','② 法律依据')+sel('conclusion','③ 判决结论')+'</div><div class="vb-foot"><button class="btn ghost" style="padding:7px 14px;font-size:12px" data-submit="'+key+'">提交本项判断</button><span class="vstate '+(ok?'ok':(sub?'bad':''))+'">'+(ok?'✓ 说理完整':(sub?'✗ 未通过 · 请修改':'未提交'))+'</span></div></div></div>';
+ }).join('');
+ $$('#verdict-area select').forEach(s=>s.addEventListener('change',e=>{
+  const k=e.target.dataset.v;st.verdicts[k][e.target.dataset.slot]=e.target.value;st.verdictOk[k]=false;st.verdictSubmitted[k]=false;
+  const stEl=e.target.closest('.verdict-block').querySelector('.vstate');stEl.className='vstate';stEl.textContent='已修改，请重新提交';
+  $('#btn-verdict').disabled=true;save();
+ }));
+ $$('[data-submit]').forEach(b=>b.addEventListener('click',()=>submitOne(b.dataset.submit)));
+ $('#btn-verdict').disabled=!lv.verdicts.every((_,i)=>st.verdictOk['v'+i]);
+}
+function submitOne(key){
+ const vi=+key.slice(1),v=L().verdicts[vi],a=S().verdicts[key],st=S();
+ if(!a.fact||!a.law||!a.conclusion){toast('请先完成三项组件的选择','warn');return}
+ st.verdictSubmitted[key]=true;save();
+ const bad=['fact','law','conclusion'].filter(slot=>a[slot]!=='a');
+ if(!bad.length){
+  st.verdictOk[key]=true;
+  cheer('判决成立 · 说理完整','本项判断的三层组件全部正确',v.conclusion.find(o=>o.id==='a').text+'。这正是本关要锁定的审查结论。');
+  renderVerdict();return;
+ }
+ const slot=bad[0],opt=v[slot].find(o=>o.id===a[slot]);
+ const head=slot==='conclusion'?'判决结论方向错误':(slot==='law'?'法律依据错误':'事实认定错误');
+ const harm=(v.harmOpt&&v.harmOpt[slot]&&v.harmOpt[slot][a[slot]])||v.harm[slot];
+ modal(head,'你这一层的选择与本案事实／法律不符，<b>本项判断未通过，不能结案</b>。','bad',{
+  where:v.why[slot]+'<br><br>你选的是：'+opt.text,
+  harm:harm,
+  fix:'verdict',target:slot
+ });
+ renderVerdict();
+}
+function submitVerdict(){
+ const st=S();
+ if(!L().verdicts.every((_,i)=>st.verdictOk['v'+i])){
+  modal('尚有判断未通过','判决未能结案归档。','bad',{where:'存在错误或未提交的判断，系统不允许“为了结束关卡而乱选”。请逐项修改到三层全对。',harm:'若强行结案，受害人将无法获得应有的赔偿，判决也会被二审改判。',fix:'verdict'});return;
+ }
+ settleLevel();
+}
+function awardCheer(){cheer('🏆 最佳法官奖','四宗案卷全部归档','你完成了“事实 → 法条 → 定性”的完整审查，并通过限时混合辨析庭。责任主体、顺位与范围层层分明——特授予“最佳法官”称号，真相比法槌更响亮。')}
+function settleLevel(){
+ const lv=L(),st=S(),wasDone=allDone();
+ st.score=100;st.best=Math.max(st.best||0,100);st.passed=true;save();
+ renderLevelResult();
+ if(!wasDone&&allDone())setTimeout(awardCheer,500);
+}
+function renderLevelResult(){
+ const lv=L(),st=S();
+ const hero=$('#lv-hero');hero.className='score-hero pass';
+ $('#lv-score').innerHTML='100<small>/100</small>';
+ $('#lv-tag').textContent='⚖️ 结案归档 · 判决成立';
+ $('#lv-desc').textContent='你完成了从事实核查到判决制作的完整审查链条。本宗案卷的最高得分已记录在案卷目录。';
+ const diag=[
+  '定案依据提取完整，未混入辩解或结论性表述。','归责依据准确，未被高相似度条文误导。',
+  '责任主体层次与顺位判断准确。','已计入基础分。','两项判断的事实、法条、结论三层均通过，说理完整。'
+ ];
+ $('#lv-rubric').innerHTML=['事实核查','归责依据','责任层次','受害人过错','判决说理'].map((n,i)=>'<tr><td><b>'+n+'</b></td><td class="num">'+[20,25,20,15,20][i]+' / '+[20,25,20,15,20][i]+'</td><td>'+diag[i]+'</td></tr>').join('');
+ $('#lv-confuse').innerHTML=lv.confuse.map(c=>'<div class="confuse-item"><h4>'+c[0]+'</h4><p>'+c[1]+'</p></div>').join('');
+ const vv=lv.variant;
+ $('#lv-variant').innerHTML='<div style="font-size:13.5px;line-height:1.8;margin-bottom:10px">'+vv.q+'</div><div style="display:flex;gap:8px;flex-wrap:wrap" id="vopts">'+shuffled(vv.opts.map((o,i)=>({o,i})),'variant').map(x=>'<span class="vopt" data-vi="'+x.i+'" style="border:1px solid var(--line);border-radius:6px;padding:7px 13px;font-size:12.5px;cursor:pointer;background:#fff">'+x.o.t+'</span>').join('')+'</div><div id="vf-lv" style="font-size:12.5px;margin-top:10px;color:var(--ink-soft);display:none;background:var(--paper-soft);padding:10px 12px;border-radius:6px"></div>';
+ $$('[data-vi]').forEach(el=>el.addEventListener('click',()=>{
+  const i=+el.dataset.vi,ok=vv.opts[i].ok;
+  $$('[data-vi]').forEach(o=>{o.style.background='#fff';o.style.color='';o.style.borderColor='var(--line)';o.style.fontWeight=''});
+  el.style.background=ok?'var(--field-soft)':'var(--brand-soft)';el.style.borderColor=ok?'var(--field)':'var(--brand)';el.style.color=ok?'var(--field)':'var(--brand)';el.style.fontWeight='600';
+  const fb=$('#vf-lv');fb.style.display='block';fb.innerHTML=ok?('✓ '+vv.fb):('✗ '+vv.fbBad);
+ }));
+ const keys=Object.keys(LEVELS),idx=keys.indexOf(curKey);
+ $('#lv-next').textContent=(idx<keys.length-1)?'进入下一宗案卷 →':'返回案卷目录 →';
+ go('s-level-result',5);
+}
+function nextLevel(){const keys=Object.keys(LEVELS),idx=keys.indexOf(curKey);if(idx<keys.length-1)openLevel(keys[idx+1]);else go('s-home',0)}
+/* 查看归档：只读地重现已结案案卷的结果页，不改写成绩 */
+function viewArchive(k){
+ if(!LEVELS[k]||!state.levels[k].passed){toast('该案卷尚未结案，暂无归档','warn');return}
+ curKey=k;state.current=k;save();renderLevelResult();go('s-level-result',5);
+}
+/* 重新审查：清空本案作答过程，保留历史最高分与结案状态 */
+function restartLevel(k){
+ if(!LEVELS[k])return;
+ if(!confirm('确定重新审查这宗案卷吗？当前作答过程将被清空，历史最高分会保留。'))return;
+ const st=state.levels[k];
+ st.facts=[];st.factErrors=0;st.laws={};st.verdicts={};st.verdictOk={};st.verdictSubmitted={};st.score=0;
+ save();openLevel(k);toast('案卷已重置，可以重新审查','ok');
+}
+function viewL4Archive(){
+ if(!state.l4.best){toast('速判尚未提交，暂无归档','warn');return}
+ const pass=state.l4.passed,hero=$('#l4-hero');hero.className='score-hero '+(pass?'pass':'fail');
+ $('#l4-score').innerHTML=state.l4.score+'<small>/100</small>';
+ $('#l4-tag').textContent=pass?'⚖️ 综合迁移通关':'⚠ 迁移检验未通过';
+ $('#l4-desc').textContent=pass?'正确率达标，且第1、3、5题三道承重题全部正确。':'通关要求：正确率≥5/6，且第1、3、5题（无过错≠免责、补充≠连带、扩大部分限定）全部正确。';
+ renderL4Review();go('s-l4-result',5);
+}
+function renderL4Review(){
+ const ans=state.l4.answers,wrong=[];
+ L4.questions.forEach((q,i)=>{if(ans[i]!==q.answer)wrong.push(i)});
+ $('#l4-review').innerHTML=wrong.length?wrong.map(i=>{const q=L4.questions[i];return '<div class="review-card"><h4>第 '+(i+1)+' 题 · 对应 '+LEVELS[q.link].no+' '+LEVELS[q.link].title+'</h4><p><b>审查要点：</b>'+q.review+'<br><b>你这样判的后果：</b>'+q.harm+'<br><b>法律修正：</b>'+q.correct+'</p><button class="btn ghost" onclick="openLevel(\''+q.link+'\')">回到第 '+LEVELS[q.link].no+' 宗案卷 →</button></div>'}).join(''):'<div class="aim">✓ 全部答对，无错题需要复习。</div>';
+}
+
+/* ==================== 第四关 ==================== */
+function startL4(fresh){
+ if(!Object.keys(LEVELS).every(k=>state.levels[k].passed)){toast('请先结案前三宗案卷','warn');return}
+ if(fresh){
+  if(!confirm('确定重新速判吗？本轮作答将清空，历史最高分会保留。'))return;
+  state.l4.answers={};save();
+ }
+ newRound();l4Locked=false;timeLeft=120;
+ $('#l4-questions').innerHTML=L4.questions.map((q,i)=>'<div class="qcard" id="q'+i+'"><div class="qhead"><span class="qno">第 '+(i+1)+' 题</span><span class="qtext">'+q.q+'</span><span class="linktag">对应 '+LEVELS[q.link].no+'</span></div><div class="qopts">'+shuffled(q.opts.map((o,j)=>({t:o,j})),'l4q'+i).map(o=>'<button class="qopt" data-q="'+i+'" data-o="'+o.j+'">'+o.t+'</button>').join('')+'</div><div class="qfb" id="qfb'+i+'"></div></div>').join('');
+ $$('.qopt').forEach(el=>el.addEventListener('click',()=>answerL4(+el.dataset.q,+el.dataset.o)));
+ Object.keys(state.l4.answers).forEach(k=>{const i=+k;if(state.l4.answers[k]!==undefined)answerL4(i,state.l4.answers[k],true)});
+ updateClock();clearInterval(timerId);timerId=setInterval(()=>{
+  if(l4Locked){clearInterval(timerId);return}
+  timeLeft--;updateClock();
+  if(timeLeft<=0){l4Locked=true;clearInterval(timerId);toast('时间到，已锁定未答题目','bad');setTimeout(settleL4,900)}
+ },1000);
+ go('s-l4',5);
+}
+function updateClock(){$('#clock').textContent=String(Math.floor(timeLeft/60)).padStart(2,'0')+':'+String(timeLeft%60).padStart(2,'0');$('#timer-bar-fill').style.width=(timeLeft/120*100)+'%'}
+function answerL4(qi,oi,silent){
+ if(l4Locked)return;state.l4.answers[qi]=oi;save();
+ const q=L4.questions[qi],ok=oi===q.answer,card=$('#q'+qi);card.classList.add('answered');
+ card.querySelectorAll('.qopt').forEach(b=>{const j=+b.dataset.o;b.classList.remove('right','wrong');if(j===q.answer)b.classList.add('right');else if(j===oi)b.classList.add('wrong')});
+ const fb=$('#qfb'+qi);fb.classList.add('show');fb.innerHTML='<b>'+(ok?'✓ 正确':'✗ 错误')+'</b>　'+q.correct+(ok?'':'<br><span class="harm">你这样判的后果：'+q.harm+'</span>')+'<br><span style="color:var(--ink-faint)">'+q.review+'</span>';
+ if(ok&&!silent)cheer('速判正确 · '+(qi+1)+'/6',q.review,q.correct);
+}
+function settleL4(){
+ if(Object.keys(state.l4.answers).length===0){toast('请至少作答一题','warn');return}
+ l4Locked=true;clearInterval(timerId);
+ const ans=state.l4.answers;let right=0;const wrong=[];
+ L4.questions.forEach((q,i)=>{if(ans[i]===q.answer)right++;else wrong.push(i)});
+ const mustOk=L4.must.every(i=>ans[i]===L4.questions[i].answer),pass=right>=5&&mustOk;
+ const wasDone=allDone();
+ state.l4.score=Math.round(right/6*100);state.l4.best=Math.max(state.l4.best||0,state.l4.score);state.l4.passed=pass;save();
+ const hero=$('#l4-hero');hero.className='score-hero '+(pass?'pass':'fail');
+ $('#l4-score').innerHTML=right+'<small>/6</small>';
+ $('#l4-tag').textContent=pass?'⚖️ 综合迁移通关':'⚠ 迁移检验未通过';
+ $('#l4-desc').textContent=pass?'正确率达标，且第1、3、5题三道承重题全部正确。你已形成以归责原则为起点的稳定判断程序。':'通关要求：正确率≥5/6，且第1、3、5题（无过错≠免责、补充≠连带、扩大部分限定）全部正确。';
+ renderL4Review();
+ go('s-l4-result',5);
+ if(!wasDone&&allDone())setTimeout(awardCheer,500);
+}
+
+/* ==================== 总复盘 ==================== */
+const TRAPS=[
+ ['无过错责任','“没有过错就不担责”','责任成立<b>不问过错</b>；“无过错”不是免责事由。','第一宗 / 第1题'],
+ ['第三人过错','“第三人造成的，我就没责任了”','对外责任与追偿关系<b>分层</b>；第三人过错不当然免除对外责任。','第一宗 / 第2题'],
+ ['补充责任','“学校有过错就连带”','第三人第一顺位；学校<b>相应的补充责任</b>，非连带。','第二宗 / 第3题'],
+ ['过错推定 vs 过错责任','“学生在学校受伤，学校都要自证清白”','无民事行为能力人→过错推定；限制民事行为能力人→<b>过错责任</b>。','第二宗 / 第4题'],
+ ['通知—删除的责任范围','“平台没删就全赔”','平台只对<b>扩大部分</b>承担连带责任。','第三宗 / 第5题'],
+ ['“知道”与“通知”','“平台没收到通知就永远没事”','第1195条以<b>通知</b>为触发；第1197条以<b>知道或应当知道</b>为触发。','第三宗 / 第6题']
+];
+function renderFinal(){
+ const keys=Object.keys(LEVELS),done=keys.filter(k=>state.levels[k].passed).length+(state.l4.passed?1:0);
+ $('#final-score').innerHTML=done+'<small>/4 宗</small>';
+ $('#final-desc').textContent=done===4?'四宗案卷全部结案：从单点判案到混合迁移的闭环已经完成。':('已结案 '+done+' 宗。前三宗可任意选择；结案需事实、法条、判决三层全部通过。');
+ $('#final-table').innerHTML=keys.map(k=>{const lv=LEVELS[k],st=state.levels[k];return '<tr><td><b>'+lv.no+' '+lv.title+'</b></td><td>'+lv.type+'</td><td class="num">'+(st.best||'—')+'</td><td>'+(st.passed?'<span style="color:var(--field);font-weight:700">✓ 已结案</span>':'<span style="color:var(--brand)">未结案</span>')+'</td><td>'+lv.principle+'<br>'+lv.layer+'</td></tr>'}).join('')+'<tr><td><b>04 混合辨析庭</b></td><td>限时速判</td><td class="num">'+(state.l4.score||'—')+'</td><td>'+(state.l4.passed?'<span style="color:var(--field);font-weight:700">✓ 已结案</span>':'<span style="color:var(--brand)">未结案</span>')+'</td><td>三类归责原则混合<br>责任主体层次混合</td></tr>';
+ $('#final-traps').innerHTML=TRAPS.map(t=>'<tr><td><b>'+t[0]+'</b></td><td>'+t[1]+'</td><td>'+t[2]+'</td><td>'+t[3]+'</td></tr>').join('');
+ $('#award-panel').classList.toggle('show',done===4);
+ go('s-final',done===4?6:5);
+}
+function resetAll(){if(!confirm('确定清空全部审查记录与最高分吗？此操作不可撤销。'))return;state=blankState();curKey=null;save();renderHome();toast('进度已清空','ok')}
+
+renderHome();
+</script>
+</body>
+</html>
